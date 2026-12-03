@@ -1,7 +1,7 @@
 # Sakura Déco admin (Sveltia CMS). Open /admin, sign in with GitHub. Saving commits to the repo, Cloudflare then rebuilds the site.
 backend:
   name: github
-  repo: YOUR_GITHUB_USER/sakura-deco   # <- change to your repo
+  repo: salielg/sakura-deco   # <- change to your repo
   branch: main
 media_folder: static/img
 public_folder: /img
@@ -35,7 +35,7 @@ collections:
         name: packs
         widget: list
         fields:
-          - { label: Short id (no spaces, e.g. pair), name: id, widget: string }
+          - { label: "Short id (no spaces, for example: pair)", name: id, widget: string }
           - { label: Pieces in the pack, name: qty, widget: number, value_type: int, min: 1 }
           - label: Label
             name: label

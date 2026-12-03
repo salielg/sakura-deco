@@ -21,7 +21,7 @@ To add a product by hand, copy a product file, change it, and drop photos in `st
     npm run dev                       # dev server
     npm run build && npm run preview  # test the real Worker build
 
-## Deploy (Cloudflare dashboard > Workers & Pages > Create > Import a repository)
+## Deploy (Cloudflare dashboard > Workers & Pages > Create > Import a repository)     
 Build command: `npm run build`   Deploy command: `npx wrangler deploy`
 Secrets: TURNSTILE_SECRET, DISCORD_ORDERS_WEBHOOK, DISCORD_CONTACT_WEBHOOK.
 Turnstile SITE key goes in Shop settings (default is Cloudflare's always-pass test key).

@@ -19,7 +19,7 @@
 <svelte:head><title>Sakura Déco</title><meta name="theme-color" content="#1b1317" /></svelte:head>
 <Petals />
 <header class="bar">
-	<a class="brand" href="/"><img src="/logo.jpg" alt="" /><span>Sakura Déco</span></a>
+	<a class="brand" href="/"><img src="/logo.png" alt="" /><span>Sakura Déco</span></a>
 	<nav>
 		<a href="/">{lang.t.shop}</a>
 		<a href="/contact">{lang.t.contact}</a>
