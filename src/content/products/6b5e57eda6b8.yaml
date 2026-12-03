@@ -1,0 +1,21 @@
+order: 1
+category: candles
+images:
+  - /img/test.jpg
+name:
+  en: TEST
+  ar: TEST
+desc:
+  en: testing
+  ar: just testing
+colors:
+  - en: GREY
+    ar: GREY
+    hex: '#686464'
+packs:
+  - id: test
+    qty: 1
+    label:
+      en: testb
+      ar: testb
+    price: 40
