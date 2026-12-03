@@ -1,0 +1,5 @@
+name = "sakura-deco"
+compatibility_date = "2025-01-01"
+
+[assets]
+binding = "ASSETS"

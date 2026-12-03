@@ -1,0 +1,21 @@
+order: 5
+category: bowls
+images:
+- /img/ring-dish.png
+name:
+  en: Heart ring dish
+  ar: طبق خواتم القلب
+desc:
+  en: Glossy dish with slots for rings, painted with tiny red hearts.
+  ar: طبق لامع بفتحات للخواتم ومزيّن بقلوب حمراء صغيرة.
+colors:
+- en: White
+  ar: أبيض
+  hex: '#f7f5f1'
+packs:
+- id: single
+  qty: 1
+  label:
+    en: Single
+    ar: قطعة
+  price: 55

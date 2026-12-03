@@ -1,0 +1,32 @@
+{
+  "name": "sakura-deco",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "vite dev",
+    "build": "vite build",
+    "preview": "wrangler pages dev .svelte-kit/cloudflare",
+    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261201.1",
+    "@sveltejs/adapter-cloudflare": "^9.0.1",
+    "@sveltejs/kit": "^3.4.1",
+    "@sveltejs/vite-plugin-svelte": "^7.3.2",
+    "svelte": "^5.60.0",
+    "svelte-check": "^4.7.9",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.1",
+    "wrangler": "^4.170.0"
+  },
+  "imports": {
+    "#lib/*": {
+      "types": "./src/lib/*",
+      "default": "./src/lib/*"
+    }
+  },
+  "dependencies": {
+    "yaml": "^2.9.1"
+  }
+}
