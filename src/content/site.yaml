@@ -1,21 +1,20 @@
-# Shop settings. Editable at /admin
 currency: MAD
 turnstileSiteKey: 1x00000000000000000000AA
 whatsapp: '+212600000000'
 instagram: ''
 address:
-  en: Sakura Déco tailor shop, [ADDRESS PLACEHOLDER]
-  ar: محل الخياطة ساكورا ديكو، [العنوان]
+  en: tailor shop, [ADDRESS PLACEHOLDER]
+  ar: محل الخياطة ، [العنوان]
 categories:
-- id: incense
-  en: Incense holders
-  ar: حوامل البخور
-- id: candles
-  en: Candle jars
-  ar: شموع
-- id: bowls
-  en: Bowls & dishes
-  ar: أوانٍ وأطباق
-- id: holders
-  en: Photo holders
-  ar: حوامل الصور
+  - id: incense
+    en: Incense holders
+    ar: حوامل البخور
+  - id: candles
+    en: Candle jars
+    ar: شموع
+  - id: bowls
+    en: Bowls & dishes
+    ar: أوانٍ وأطباق
+  - id: holders
+    en: Photo holders
+    ar: حوامل الصور
