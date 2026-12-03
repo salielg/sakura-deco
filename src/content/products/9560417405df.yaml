@@ -1,0 +1,25 @@
+order: 1
+category: incense
+images:
+  - /img/test.jpg
+  - /img/lotus.png
+name:
+  en: test
+  ar: test
+desc:
+  en: just testing
+  ar: just testing
+colors:
+  - en: white
+    ar: white
+    hex: '#d2d1d1'
+  - en: grey
+    ar: grey
+    hex: '#4f4f4f'
+packs:
+  - id: testc
+    qty: 2
+    label:
+      en: default
+      ar: default
+    price: 45
