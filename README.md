@@ -21,13 +21,18 @@ To add a product by hand, copy a product file, change it, and drop photos in `st
     npm run dev                       # dev server
     npm run build && npm run preview  # test the real Worker build
 
-## Deploy (Cloudflare dashboard > Workers & Pages > Create > Import a repository)     
+## Deploy (Cloudflare dashboard > Workers & Pages > Create > Import a repository)
 Build command: `npm run build`   Deploy command: `npx wrangler deploy`
 Secrets: TURNSTILE_SECRET, DISCORD_ORDERS_WEBHOOK, DISCORD_CONTACT_WEBHOOK.
 Turnstile SITE key goes in Shop settings (default is Cloudflare's always-pass test key).
 
+## Hero background video
+Set it in Shop settings (/admin) or `src/content/site.yaml`:
+- `heroYoutube`: a YouTube video id (currently `yZSN-tWHO0E`). Plays muted and looped behind the hero on desktop, after the intro. Skipped on phones, data-saver and reduced-motion; the falling petals remain.
+- `heroVideo`: path to your own file, for example `/video/blossom.mp4` (put it in `static/video/`). It overrides YouTube, loads faster and has no YouTube branding. Use only footage you have the right to host.
+
 ## Design
-Global styles in `src/app.css` (colors and fonts are CSS variables at the top). Falling petals: `Petals.svelte`. Card tilt: `src/lib/tilt.ts`.
+Base styles from the Replit prototype are in `src/app.css`; our additions (video, arch frames, ribbon, branch, splash wipe) are in `src/extra.css`. Colors and fonts are CSS variables at the top of app.css. Motion lives in `src/lib/scroll.ts` (one shared frame loop), `src/lib/actions.ts` (reveal, tilt, magnetic) and the components in `src/lib/components/`.
 
 ## Later
 Cart: Svelte store + `/cart` route. Accounts: `src/hooks.server.ts` + Cloudflare D1.

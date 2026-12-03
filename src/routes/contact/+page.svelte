@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { lang } from '#lib/lang.svelte';
 	import { submit } from '#lib/api';
+	import { magnetic } from '#lib/actions';
 	import Turnstile from '#lib/components/Turnstile.svelte';
 	let name = $state(''), phone = $state(''), message = $state(''), website = $state('');
 	let token = $state('');
@@ -8,6 +9,7 @@
 	let ts: Turnstile;
 	async function onsubmit(e: SubmitEvent) {
 		e.preventDefault();
+		if (!(e.currentTarget as HTMLFormElement).reportValidity()) return;
 		status = 'sending';
 		const ok = await submit({ kind: 'contact', name, phone, message, website, lang: lang.code, 'cf-turnstile-response': token });
 		status = ok ? 'ok' : 'err';
@@ -16,15 +18,27 @@
 	}
 </script>
 
-<div class="narrow"><h1 class="foil">{lang.t.cform}</h1><p class="lead">{lang.t.contactSub}</p></div>
-<form class="narrow" {onsubmit} novalidate>
-	<label class="f">{lang.t.name}<input type="text" bind:value={name} required maxlength="80" autocomplete="name" /></label>
-	<label class="f">{lang.t.phone}<input type="tel" bind:value={phone} required maxlength="20" autocomplete="tel" /></label>
-	<label class="f">{lang.t.cnote}<textarea bind:value={message} rows="5" required maxlength="1000"></textarea></label>
-	<input class="hp" bind:value={website} tabindex="-1" autocomplete="off" aria-hidden="true" />
-	<Turnstile bind:token bind:this={ts} />
-	<button class="btn" type="submit" disabled={status === 'sending'}>{lang.t.csend}</button>
-	{#if status !== 'idle'}
-		<p class="msg" class:err={status === 'err'} role="status">{status === 'sending' ? lang.t.sending : status === 'ok' ? lang.t.cok : lang.t.err}</p>
-	{/if}
-</form>
+<svelte:head><title>{lang.code === 'ar' ? 'تواصلوا معنا — ساكورا ديكو' : 'Contact — Sakura Déco'}</title></svelte:head>
+
+<main class="contact-main">
+	<div class="section-marker"><span>{lang.t.mkCa}</span><span>{lang.t.mkCb}</span></div>
+	<div class="contact-layout">
+		<div class="contact-intro">
+			<p class="eyebrow">{lang.t.contactEyebrow}</p>
+			<h1>{@html lang.t.contactTitle}</h1>
+			<p>{lang.t.contactBody}</p>
+			<div class="contact-aside"><span class="tiny-flower">✳</span><span>{@html lang.t.contactAside}</span></div>
+		</div>
+		<form class="contact-form" {onsubmit} novalidate>
+			<label><span>{lang.t.labelName}</span><input required bind:value={name} maxlength="80" autocomplete="name" placeholder={lang.t.namePlaceholder} /></label>
+			<label><span>{lang.t.phone}</span><input required type="tel" bind:value={phone} maxlength="20" autocomplete="tel" placeholder={lang.t.phonePlaceholder} /></label>
+			<label><span>{lang.t.labelMessage}</span><textarea required bind:value={message} rows="4" maxlength="1000" placeholder={lang.t.messagePlaceholder}></textarea></label>
+			<input class="hp" bind:value={website} tabindex="-1" autocomplete="off" aria-hidden="true" />
+			<Turnstile bind:token bind:this={ts} />
+			<button class="submit-button" type="submit" use:magnetic disabled={status === 'sending'}><span>{status === 'sending' ? lang.t.sending : lang.t.sendNote}</span><b>↗</b></button>
+			<div class="form-success" aria-live="polite" hidden={status !== 'ok'}><span class="success-seal">✳</span><p>{lang.t.contactSuccess}</p></div>
+			<p class="form-error" role="alert" hidden={status !== 'err'}>{lang.t.err}</p>
+		</form>
+	</div>
+	<div class="contact-bottom"><span>{lang.t.contactAsideEnd}</span><span>✳</span><a href="/#collection">{lang.t.contactBrowse}</a></div>
+</main>

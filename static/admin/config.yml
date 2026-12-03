@@ -35,7 +35,7 @@ collections:
         name: packs
         widget: list
         fields:
-          - { label: "Short id (no spaces, for example: pair)", name: id, widget: string }
+          - { label: Short id (no spaces, e.g. pair), name: id, widget: string }
           - { label: Pieces in the pack, name: qty, widget: number, value_type: int, min: 1 }
           - label: Label
             name: label
@@ -53,6 +53,8 @@ collections:
           - { label: Turnstile site key, name: turnstileSiteKey, widget: string }
           - { label: WhatsApp number, name: whatsapp, widget: string }
           - { label: Instagram link, name: instagram, widget: string, required: false }
+          - { label: Hero background - YouTube video id (the part after v=), name: heroYoutube, widget: string, required: false }
+          - { label: Hero background - own video file path (for example /video/blossom.mp4; overrides YouTube), name: heroVideo, widget: string, required: false }
           - label: Shop address
             name: address
             widget: object

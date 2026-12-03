@@ -1,0 +1,27 @@
+order: 3
+category: bowls
+images:
+- /img/lotus.png
+name:
+  en: Lotus bowl & tray set
+  ar: طقم وعاء اللوتس وصينية
+desc:
+  en: A lotus bowl and lidded pot on an oval tray, for the table or the vanity.
+  ar: وعاء على شكل لوتس وعلبة بغطاء على صينية بيضاوية، للطاولة أو التسريحة.
+colors:
+- en: Cream
+  ar: كريمي
+  hex: '#efe6d6'
+packs:
+- id: bowl
+  qty: 1
+  label:
+    en: Bowl only
+    ar: الوعاء فقط
+  price: 60
+- id: set
+  qty: 3
+  label:
+    en: Full set
+    ar: الطقم كامل
+  price: 150

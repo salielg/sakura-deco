@@ -2,4 +2,5 @@
 	import { page } from '$app/state';
 	import { lang } from '#lib/lang.svelte';
 </script>
-<div class="err-page"><h1 class="foil">{page.status}</h1><p>{lang.t.nf}</p><p><a href="/">{lang.t.back}</a></p></div>
+
+<main class="product-main" style="text-align:center;padding-block:6rem"><h1 style="font:400 8rem var(--font-display)">{page.status}</h1><p>{lang.t.notFound}</p><p><a class="text-link" href="/">{lang.t.browse}</a></p></main>

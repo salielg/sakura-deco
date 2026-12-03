@@ -1,0 +1,66 @@
+/* ---------- Sakura Déco: additions on top of the Replit design (app.css) ---------- */
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+.hp{position:absolute;top:0;inset-inline-start:0;width:1px;height:1px;opacity:0;overflow:hidden;clip-path:inset(50%);pointer-events:none}
+.form-error{margin:.8rem 0 0;color:var(--rose-deep);font-size:12px}
+.bump{display:inline-block;transform:none;animation:bump .5s var(--ease-spring)}
+@keyframes bump{from{transform:scale(1.14)}to{transform:scale(1)}}
+@keyframes fade-in{from{opacity:0}to{opacity:1}}
+@keyframes spin{to{transform:rotate(1turn)}}
+
+/* splash: petal burst, then an arched curtain lifts away */
+.splash{clip-path:inset(0 0 0 0 round 0);transition:clip-path 1.05s var(--ease-soft),visibility 0s 1.05s}
+.splash.is-gone{opacity:1;visibility:hidden;clip-path:inset(0 0 100% 0 round 0 0 50% 50% / 0 0 20vh 20vh)}
+body.intro-active .splash{animation:splash-fail .01s 5.5s forwards}
+@keyframes splash-fail{to{opacity:0;visibility:hidden}}
+.burst{position:absolute;inset:0;pointer-events:none}
+.burst i{position:absolute;left:50%;top:50%;width:11px;height:15px;border-radius:60% 0 60% 60%;background:var(--rose);opacity:0;animation:burst 1.6s var(--ease-out) var(--dl) both}
+.burst i:nth-child(3n){background:#e3b1ae}.burst i:nth-child(4n){background:var(--gold)}
+@keyframes burst{0%{opacity:0;transform:translate(-50%,-50%) rotate(var(--a)) translateY(0) scale(.3)}22%{opacity:.9}100%{opacity:0;transform:translate(-50%,-50%) rotate(var(--a)) translateY(calc(var(--d) * -1)) rotate(150deg) scale(1.15)}}
+
+/* hero: video backdrop + arch photo window */
+.hero-video{position:absolute;inset:0;z-index:0;overflow:hidden;container-type:size;opacity:0;transition:opacity 2.4s ease;pointer-events:none;transform:translateY(calc(var(--sy,0) * .12px))}
+.hero-video.ready{opacity:1}
+.hero-video iframe,.hero-video video{position:absolute;left:50%;top:50%;width:max(100cqw,177.78cqh);height:max(100cqh,56.25cqw);transform:translate(-50%,-50%) scale(1.22);border:0;object-fit:cover}
+.hero-video::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--paper) 0%,color-mix(in srgb,var(--paper) 90%,transparent) 28%,color-mix(in srgb,var(--paper) 38%,transparent) 62%,color-mix(in srgb,var(--paper) 8%,transparent) 100%),linear-gradient(0deg,var(--paper),transparent 32%)}
+[dir=rtl] .hero-video::after{background:linear-gradient(270deg,var(--paper) 0%,color-mix(in srgb,var(--paper) 90%,transparent) 28%,color-mix(in srgb,var(--paper) 38%,transparent) 62%,color-mix(in srgb,var(--paper) 8%,transparent) 100%),linear-gradient(0deg,var(--paper),transparent 32%)}
+.hero-art{background:none;overflow:visible;transform:perspective(1000px) translateY(calc(var(--sy,0) * -.05px)) rotateX(var(--tilt-y,0deg)) rotateY(var(--tilt-x,0deg))}
+.hero-arch{position:absolute;inset-block:0;inset-inline:14% 0;display:block;overflow:hidden;border-radius:999px 999px 14px 14px;background:var(--paper-deep);box-shadow:0 46px 80px -34px #3b2f2399}
+.hero-arch img,.hero-mini img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-arch img{transform:translateY(calc(var(--sy,0) * -.035px)) scale(1.08)}
+.hero-mini{position:absolute;width:34%;aspect-ratio:3/4;inset-inline-start:0;inset-block-end:-7%;display:block;overflow:hidden;border-radius:999px 999px 10px 10px;border:6px solid var(--paper);box-shadow:0 28px 50px -22px #3b2f23aa;transition:transform .6s var(--ease-out)}
+.hero-mini:hover{transform:translateY(-10px) rotate(-2.5deg)}
+.hero-badge{position:absolute;inset-inline-end:-3%;inset-block-end:5%;width:min(132px,26%);filter:drop-shadow(0 6px 12px #3b2f2330)}
+.hero-badge text{fill:var(--rose-deep);font:600 14.5px var(--font-body);letter-spacing:.22em}.hero-badge .glyph{font-size:34px;letter-spacing:0;fill:var(--gold)}
+[dir=rtl] .hero-badge text{letter-spacing:0;font-family:var(--font-arabic);font-size:17px}
+html.js:not(.app-ready) .hero-arch,html.js:not(.app-ready) .hero-mini,html.js:not(.app-ready) .hero-badge{opacity:0}
+html.app-ready .hero-arch{animation:arch-in 1.6s var(--ease-out) both}
+html.app-ready .hero-mini{animation:arch-in 1.4s var(--ease-out) .4s both}
+html.app-ready .hero-badge{animation:fade-in 1s ease 1s both,spin 30s linear infinite}
+@keyframes arch-in{from{clip-path:inset(100% 0 0 0 round 999px 999px 14px 14px)}to{clip-path:inset(0 0 0 0 round 999px 999px 14px 14px)}}
+
+/* scrolling ribbon */
+.ribbon{overflow:hidden;background:var(--rose-deep);color:var(--paper-light);padding-block:1.15rem;direction:ltr}
+.ribbon-track{display:flex;gap:2.6rem;align-items:center;width:max-content;font:italic 400 clamp(2rem,4.4vw,3.5rem)/1 var(--font-display);white-space:nowrap;will-change:transform}
+.ribbon-track i{font-style:normal;color:#f0c6b9;font-size:.55em}
+[dir=rtl] .ribbon-track{font-family:var(--font-arabic);font-style:normal}
+
+/* sakura branch that draws itself as you scroll */
+.ritual>*:not(.branch){position:relative;z-index:1}
+.branch{display:block;width:100%;height:auto;aspect-ratio:5/1;margin-block-start:3rem;pointer-events:none;overflow:visible}
+.branch path{stroke-dasharray:1;stroke-dashoffset:calc(1 - clamp(0, (var(--draw,0) - var(--s,0)) / (1 - var(--s,0)), 1))}
+.branch .fl{transform-box:fill-box;transform-origin:center;scale:clamp(0,calc((var(--draw,0) - var(--t)) * 7),1)}
+[dir=rtl] .branch{transform:scaleX(-1)}
+
+/* pinned collection: plain block flow, larger cards so the walk fills the screen */
+.collection-section.is-pinned{display:block;height:auto;overflow:clip}
+.collection-section.is-pinned .product-art{height:min(54vh,480px)}
+.collection-section.is-pinned .product-card{width:clamp(250px,26vw,380px)}
+
+/* arch-topped product frames echo the round logo */
+.product-art{border-radius:999px 999px 3px 3px}
+.detail-art:first-child{border-radius:50% 50% 4px 4px / 36% 36% 4px 4px}
+.product-card-link .card-index,.product-card-link .card-material{z-index:3}
+html .hero-vertical{inset:auto;top:36%;right:.7rem;left:auto}html[dir=rtl] .hero-vertical{inset:auto;top:36%;left:.7rem;right:auto}
+.closing-note p{text-wrap:balance}
+@media (max-width:650px){.hero-badge{inset-inline-end:2%}.hero-art{margin-block-end:3.5rem}.hero-arch{inset-inline-start:10%}}
+@media (prefers-reduced-motion:reduce){.hero-video{display:none}.hero-arch,.hero-mini,.hero-badge{animation:none!important;opacity:1!important}.splash{display:none!important}}

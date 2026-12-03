@@ -2,10 +2,15 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
-<link rel="icon" href="%sveltekit.assets%/logo.jpg" />
+<meta name="theme-color" content="#eee8dc" />
+<link rel="icon" href="%sveltekit.assets%/logo.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Manrope:wght@400;500;600&family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
 %sveltekit.head%
 </head>
-<body><div style="display: contents">%sveltekit.body%</div></body>
+<body>
+<script>try{if(!sessionStorage.getItem('sakura-intro-seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.body.classList.add('intro-active')}catch(e){}</script>
+<div style="display: contents">%sveltekit.body%</div>
+</body>
 </html>

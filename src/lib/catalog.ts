@@ -13,7 +13,8 @@ const products: Product[] = Object.entries(productFiles)
 export const catalog: Catalog = {
 	currency: site.currency, turnstileSiteKey: site.turnstileSiteKey,
 	shop: { whatsapp: String(site.whatsapp), instagram: site.instagram || '', address: site.address },
-	categories: site.categories, products
+	categories: site.categories, products,
+	hero: { youtube: String(site.heroYoutube || ''), video: String(site.heroVideo || '') }
 };
 export const findProduct = (id: string) => catalog.products.find((p) => p.id === id);
 // LRI/PDI keep "45 MAD" in order inside right-to-left text

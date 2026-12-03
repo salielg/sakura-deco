@@ -6,7 +6,7 @@
 	let id: string | undefined;
 	export function reset() { token = ''; if (id) window.turnstile?.reset(id); }
 	onMount(() => {
-		const draw = () => { id = window.turnstile!.render(el, { sitekey: catalog.turnstileSiteKey, theme: 'dark', callback: (t) => (token = t), 'expired-callback': () => (token = '') }); };
+		const draw = () => { id = window.turnstile!.render(el, { sitekey: catalog.turnstileSiteKey, theme: 'light', callback: (t) => (token = t), 'expired-callback': () => (token = '') }); };
 		if (window.turnstile) draw();
 		else {
 			let s = document.querySelector<HTMLScriptElement>('script[data-ts]');
@@ -17,4 +17,4 @@
 	});
 </script>
 
-<div bind:this={el}></div>
+<div bind:this={el} class="turnstile"></div>

@@ -6,4 +6,5 @@ export interface Catalog {
 	currency: string; turnstileSiteKey: string;
 	shop: { whatsapp: string; instagram: string; address: Text };
 	categories: ({ id: string } & Text)[]; products: Product[];
+	hero: { youtube: string; video: string };
 }

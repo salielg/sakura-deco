@@ -1,0 +1,27 @@
+order: 2
+category: candles
+images:
+- /img/ornament.png
+name:
+  en: Ornament candle jar
+  ar: شمعة كرة الزينة
+desc:
+  en: A ribbed ball with a gold-tone lid. Lights as a candle, closes as decor.
+  ar: كرة مضلّعة بغطاء ذهبي. شمعة عند الإشعال وديكور عند الإغلاق.
+colors:
+- en: White & gold
+  ar: أبيض وذهبي
+  hex: '#f3efe8'
+packs:
+- id: single
+  qty: 1
+  label:
+    en: Single
+    ar: قطعة
+  price: 70
+- id: trio
+  qty: 3
+  label:
+    en: Set of 3
+    ar: مجموعة من 3
+  price: 190
