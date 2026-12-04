@@ -15,7 +15,7 @@
 <header class="site-header" class:is-scrolled={scrolled} class:menu-open={open}>
 	<a class="wordmark" href="/" aria-label="Sakura Déco"><img src="/logo.png" alt="Sakura Déco" /></a>
 	<nav class="main-nav" aria-label="Main">
-		<a href="/#collection">{lang.t.navCollection}</a>
+		<a href="/shop">{lang.t.navCollection}</a>
 		<a href="/#story">{lang.t.navStory}</a>
 		<a href="/contact">{lang.t.navContact}</a>
 	</nav>

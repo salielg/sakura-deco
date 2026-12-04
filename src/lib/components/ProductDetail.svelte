@@ -4,7 +4,7 @@
 	import { submit } from '#lib/api';
 	import { tilt, magnetic } from '#lib/actions';
 	import Turnstile from './Turnstile.svelte';
-	import ProductCard from './ProductCard.svelte';
+	import ShopCard from './ShopCard.svelte';
 	import type { Product } from '#lib/types';
 	let { product: p }: { product: Product } = $props();
 
@@ -88,5 +88,5 @@
 <section class="related-section">
 	<div class="section-marker"><span>{lang.t.mkRa}</span><span>{lang.t.mkRb}</span></div>
 	<h2>{lang.t.related}</h2>
-	<div class="related-grid">{#each related as r (r.id)}<ProductCard product={r} index={catalog.products.indexOf(r)} total={catalog.products.length} />{/each}</div>
+	<div class="related-grid">{#each related as r (r.id)}<ShopCard product={r} />{/each}</div>
 </section>

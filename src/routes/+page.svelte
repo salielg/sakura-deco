@@ -1,72 +1,19 @@
 <script lang="ts">
-	import { onMount, tick } from 'svelte';
 	import { lang } from '#lib/lang.svelte';
 	import { catalog } from '#lib/catalog';
-	import { frame } from '#lib/scroll';
 	import { reveal, magnetic, tilt } from '#lib/actions';
-	import ProductCard from '#lib/components/ProductCard.svelte';
-	import HeroVideo from '#lib/components/HeroVideo.svelte';
-	import Ribbon from '#lib/components/Ribbon.svelte';
+	import { s } from '#lib/shopText';
+	import ShopCard from '#lib/components/ShopCard.svelte';
 	import Branch from '#lib/components/Branch.svelte';
-
 	const all = catalog.products;
-	let filter = $state('all');
-	const list = $derived(all.filter((p) => filter === 'all' || (filter === 'sets' ? p.packs.some((k) => k.qty > 1) : p.category === filter)));
-	const chips = $derived([{ id: 'all', label: lang.t.filterAll }, ...catalog.categories.map((c) => ({ id: c.id, label: lang.tr(c) })), { id: 'sets', label: lang.t.filterSets }]);
+	const featured = all.slice(0, 4);
 	const [a, b] = all;
-
-	// --- pinned horizontal "walk" through the collection (desktop) ---
-	let section: HTMLElement, track: HTMLElement, wrap: HTMLElement, bar: HTMLElement;
-	let pinned = false, pinOverflow = 0, stickyTop = 0;
-	const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-	function unpin() {
-		pinned = false; if (!section) return;
-		section.classList.remove('is-pinned'); section.style.height = '';
-		wrap.style.position = wrap.style.top = wrap.style.overflow = ''; track.style.transform = '';
-	}
-	function layoutPin() {
-		unpin();
-		if (reduce() || innerWidth < 900) return;
-		section.classList.add('is-pinned');
-		const pad = parseFloat(getComputedStyle(section).paddingInlineStart || '0');
-		const overflow = Math.max(0, track.scrollWidth - innerWidth + pad);
-		if (overflow < 50) { section.classList.remove('is-pinned'); return; }
-		pinned = true; pinOverflow = overflow;
-		stickyTop = Math.max(96, (innerHeight - wrap.offsetHeight) / 2);
-		wrap.style.position = 'sticky'; wrap.style.top = `${stickyTop}px`; wrap.style.overflow = 'visible';
-		const hint = section.querySelector<HTMLElement>('.collection-hint');
-		section.style.height = `${wrap.offsetTop + wrap.offsetHeight + overflow + (hint?.offsetHeight ?? 0) + 96}px`;
-		step();
-	}
-	function step() {
-		if (!pinned) return;
-		const rtl = document.documentElement.dir === 'rtl';
-		const pad = parseFloat(getComputedStyle(section).paddingInlineStart || '0');
-		const max = track.scrollWidth - innerWidth + pad;
-		const pinStart = scrollY + section.getBoundingClientRect().top + wrap.offsetTop - stickyTop;
-		const pct = Math.max(0, Math.min(1, (scrollY - pinStart) / (pinOverflow || 1)));
-		track.style.transform = `translate3d(${(rtl ? 1 : -1) * max * pct}px,0,0)`;
-		if (bar) bar.style.transform = `translateX(${(rtl ? -1 : 1) * pct * 400}%)`;
-	}
-	function nativeProgress() {
-		if (pinned || innerWidth >= 900) return;
-		const span = track.scrollWidth - track.clientWidth, off = Math.abs(track.scrollLeft);
-		bar.style.transform = `translateX(${(span ? Math.min(400, (off / span) * 400) : 0) * (document.documentElement.dir === 'rtl' ? -1 : 1)}%)`;
-	}
-	onMount(() => {
-		frame.add(step);
-		const re = () => layoutPin();
-		addEventListener('resize', re); addEventListener('load', re);
-		return () => { frame.delete(step); removeEventListener('resize', re); removeEventListener('load', re); unpin(); };
-	});
-	$effect(() => { list.length; lang.code; tick().then(layoutPin); });
 </script>
 
 <svelte:head><title>{lang.t.stillLife}</title></svelte:head>
 
 <main>
 	<section class="hero">
-		<HeroVideo />
 		<div class="hero-index"><span>{lang.pad(1)} / {lang.pad(all.length)}</span><span>{lang.t.idxR}</span></div>
 		<div class="hero-copy">
 			<p class="eyebrow reveal" use:reveal>{lang.t.heroEyebrow}</p>
@@ -87,8 +34,6 @@
 		<div class="hero-foot"><span>{lang.t.footL}</span><span>{lang.t.footR} <b>↘</b></span></div>
 	</section>
 
-	<Ribbon />
-
 	<section class="intro" id="story">
 		<div class="section-marker"><span>{lang.t.mk2a}</span><span>{lang.t.mk2b}</span></div>
 		<div class="intro-layout">
@@ -98,21 +43,13 @@
 		</div>
 	</section>
 
-	<section class="collection-section" id="collection" bind:this={section}>
-		<div class="collection-heading">
-			<div class="section-marker"><span>{lang.t.mk3a}</span><span>{lang.t.mk3b}</span></div>
-			<div class="collection-headline"><h2>{@html lang.t.collectionTitle}</h2><p>{lang.t.collectionSub}</p></div>
-			<div class="category-filters" role="group">
-				{#each chips as c}<button class="filter-button" class:is-active={filter === c.id} aria-pressed={filter === c.id} type="button" onclick={() => (filter = c.id)}>{c.label}{#if c.id === 'all'} <sup>{lang.pad(all.length)}</sup>{/if}</button>{/each}
-			</div>
+	<section class="featured" id="collection">
+		<div class="featured-head">
+			<div><p class="eyebrow">{s().featured}</p><h2>{@html s().featuredTitle}</h2></div>
+			<a class="see-all" href="/shop">{s().seeAll} <b>→</b></a>
 		</div>
-		<div class="collection-track-wrap" bind:this={wrap}>
-			<div class="collection-track" bind:this={track} onscroll={nativeProgress}>
-				{#each list as p (p.id)}<ProductCard product={p} index={all.indexOf(p)} total={all.length} />{/each}
-			</div>
-			<div class="track-progress"><span>{lang.pad(1)}</span><i><b bind:this={bar} style:width="{Math.max(20, 100 / Math.max(1, list.length))}%"></b></i><span>{lang.pad(list.length)}</span></div>
-		</div>
-		<p class="collection-hint">{lang.t.collectionHint}</p>
+		<div class="grid">{#each featured as p, i (p.id)}<ShopCard product={p} tone={i} />{/each}</div>
+		<a class="see-all big" href="/shop" use:magnetic>{s().seeAll} <b>→</b></a>
 	</section>
 
 	<section class="ritual">
