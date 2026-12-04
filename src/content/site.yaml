@@ -1,10 +1,10 @@
 # Shop settings. Editable at /admin
 currency: MAD
-turnstileSiteKey: 1x00000000000000000000AA
+turnstileSiteKey: "0x4AAAAAAGfnXaRur4My-r0F"
 whatsapp: '+212600000000'
 # Show WhatsApp buttons (hero, footer, product page). Set to true to bring them back.
 showWhatsapp: false
-instagram: ''
+instagram: 'https://www.instagram.com/sakuradeco_1'
 address:
   en: Sakura Déco tailor shop, [ADDRESS PLACEHOLDER]
   ar: محل ساكورا ديكو للخياطة، [العنوان]
