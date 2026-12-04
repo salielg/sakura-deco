@@ -1,20 +1,22 @@
 <script lang="ts">
 	import { lang } from '#lib/lang.svelte';
 	import { catalog, money, deliveryFee, OTHER_AREA } from '#lib/catalog';
-	import { submit } from '#lib/api';
+	import { send } from '#lib/api';
+	import { cart } from '#lib/cart.svelte';
 	import { Tween } from 'svelte/motion';
 	import { gallery, magnetic, reveal } from '#lib/actions';
 	import { s } from '#lib/shopText';
 	import Turnstile from './Turnstile.svelte';
 	import ShopCard from './ShopCard.svelte';
-	import ZoneMap from './ZoneMap.svelte';
+	import DeliveryFields from './DeliveryFields.svelte';
+	import OrderDone, { type DoneLine } from './OrderDone.svelte';
 	import type { Product } from '#lib/types';
 	// Moves the node to <body>: the layout's page fade-in transform would otherwise trap position:fixed.
 	const portal = (n: HTMLElement) => { document.body.append(n); return { destroy: () => n.remove() }; };
 	let { product: p }: { product: Product } = $props();
 
 	let colorIdx = $state(0), packIdx = $state(0), qty = $state(1);
-	let name = $state(''), phone = $state(''), area = $state(''), city = $state(''), mapOpen = $state(false), message = $state(''), website = $state('');
+	let name = $state(''), phone = $state(''), area = $state(''), city = $state(''), message = $state(''), website = $state('');
 	let method = $state<'delivery' | 'pickup'>('delivery');
 	let token = $state('');
 	let status = $state<'idle' | 'sending' | 'ok' | 'err'>('idle');
@@ -39,8 +41,6 @@
 	$effect(() => { tItems.target = items; tFee.target = fee; tTotal.target = total; });
 	const toFree = $derived(Math.max(0, catalog.delivery.freeFrom - items));
 	const fill = (str: string, n: number) => str.replace('{n}', money(n));
-	const mapsUrl = $derived(catalog.pickup.mapsUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(catalog.shop.address.en)}`);
-	const areaLabel = (a: { id: string; zone: string; en: string; ar: string }) => lang.tr(a);
 	const cat = $derived(catalog.categories.find((c) => c.id === p.category));
 	const catName = $derived(cat ? lang.tr(cat) : '');
 	// Same category first, then the rest; the row scrolls, so show them all.
@@ -62,20 +62,33 @@
 	const show = (i: number, d: number) => { slide = d * (lang.code === 'ar' ? -1 : 1); active = i; };
 	const pick = (i: number) => show(i, i > active ? 1 : -1);
 	const go = (d: 1 | -1) => show((active + d + tiles.length) % tiles.length, d);
-	const stepQty = (d: number) => (qty = Math.max(1, (Number(qty) || 1) + d));
+	const stepQty = (d: number) => (qty = Math.min(50, Math.max(1, (Number(qty) || 1) + d)));
 	const stepOne = () => { const el = formEl!.querySelectorAll<HTMLInputElement>('[data-step1]'); for (const i of el) if (!i.reportValidity()) return false; return true; };
 	const goTo = (n: 1 | 2) => { if (n === 2 && !stepOne()) return; step = n; formEl?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); };
 	const toForm = () => formEl?.scrollIntoView({ block: 'center', behavior: 'smooth' });
 	const icons = (n: number) => Math.min(Math.max(1, n), 6);
+	// Add to cart: the button confirms for a moment and a small toast offers the cart.
+	let addState = $state<'idle' | 'added' | 'full'>('idle'), toast = $state(false), tTimer = 0, aTimer = 0;
+	function addToCart() {
+		const ok = cart.add({ product: p.id, pack: pack.id, color: p.colors[colorIdx].en, qty: Number(qty) || 1 });
+		addState = ok ? 'added' : 'full'; toast = ok;
+		clearTimeout(aTimer); clearTimeout(tTimer);
+		aTimer = window.setTimeout(() => (addState = 'idle'), ok ? 1800 : 3500);
+		if (ok) tTimer = window.setTimeout(() => (toast = false), 4200);
+	}
+	$effect(() => () => { clearTimeout(aTimer); clearTimeout(tTimer); });
+	let done = $state<{ ref?: string; lines: DoneLine[]; fee: number; total: number; method: 'delivery' | 'pickup' }>();
 	async function onsubmit(e: SubmitEvent) {
 		e.preventDefault();
 		const f = e.currentTarget as HTMLFormElement;
 		if (step === 1) { if (stepOne()) step = 2; return; } // Enter on step 1 = Continue
 		if (!f.reportValidity()) return;
 		status = 'sending';
-		const ok = await submit({ kind: 'order', product: p.id, pack: pack.id, color: p.colors[colorIdx].en, qty, name, phone, city: method === 'delivery' && area === OTHER_AREA ? city : '', method, area: method === 'delivery' ? area : '', message, website, lang: lang.code, 'cf-turnstile-response': token });
-		status = ok ? 'ok' : 'err';
-		if (ok) { name = phone = area = city = message = ''; qty = 1; step = 1; }
+		const r = await send({ kind: 'order', product: p.id, pack: pack.id, color: p.colors[colorIdx].en, qty, name, phone, city: method === 'delivery' && area === OTHER_AREA ? city : '', method, area: method === 'delivery' ? area : '', message, website, lang: lang.code, 'cf-turnstile-response': token });
+		// Snapshot the summary before the form resets.
+		if (r.ok) done = { ref: r.ref, method, fee, total, lines: [{ img: p.images[0], name: lang.tr(p.name), detail: `${Number(qty) || 1} × ${lang.tr(pack.label)} · ${lang.tr(p.colors[colorIdx])}`, price: items }] };
+		status = r.ok ? 'ok' : 'err';
+		if (r.ok) { name = phone = area = city = message = ''; qty = 1; step = 1; }
 		ts?.reset();
 	}
 </script>
@@ -105,10 +118,18 @@
 				<div class="pd-swatches">{#each p.colors as c, i}<button type="button" aria-label={lang.tr(c)} aria-pressed={colorIdx === i} onclick={() => (colorIdx = i)}><i style:background={c.hex ?? '#e6dfd3'}></i></button>{/each}</div></div>
 			<div class="pd-block"><p class="pd-label">{lang.t.pack}</p>
 				<div class="pd-packs">{#each p.packs as k, i}<button type="button" aria-pressed={packIdx === i} onclick={() => (packIdx = i)}><span class="pk-ico" aria-hidden="true">{#each Array(icons(k.qty)) as _}<i></i>{/each}{#if k.qty > 6}<em>+{k.qty - 6}</em>{/if}</span><strong>{lang.tr(k.label)}</strong><small>{money(k.price)}</small></button>{/each}</div></div>
+			<div class="pd-buy">
+				<div class="pd-qty"><span>{lang.t.quantity}</span><div><button type="button" aria-label={lang.t.decrease} onclick={() => stepQty(-1)}>−</button><input type="number" min="1" max="50" bind:value={qty} aria-label={lang.t.quantity} /><button type="button" aria-label={lang.t.increase} onclick={() => stepQty(1)}>+</button></div></div>
+				<button type="button" class="btn-solid pd-add" class:added={addState === 'added'} onclick={addToCart}>
+					{#key addState}<span class="pd-add-in">{#if addState === 'added'}<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" /></svg>{s().added}{:else}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8Z" /><path d="M9 8V6.5a3 3 0 0 1 6 0V8" /></svg>{s().addCart}{/if}</span>{/key}
+				</button>
+				{#if addState === 'full'}<p class="pd-error pd-full" role="alert">{s().cartFull}</p>{/if}
+			</div>
 
 			{#if status === 'ok'}
-				<div class="pd-done" aria-live="polite"><span>✿</span><h3>{s().thanks}</h3><p>{s().thanksBody}</p><a class="btn-line" href="/shop">{s().backShop}</a></div>
+				{#if done}<OrderDone {...done} />{/if}
 			{:else}
+			<p class="pd-or"><span>{s().orOrder}</span></p>
 			<form class="pd-form" {onsubmit} novalidate bind:this={formEl} id="order">
 				<ol class="pd-steps" style:--p={step === 1 ? 0 : 1}>
 					<li class:on={step >= 1} class:cur={step === 1}><button type="button" onclick={() => goTo(1)}><i>{step > 1 ? '✓' : '1'}</i>{s().stepDetails}</button></li>
@@ -124,38 +145,7 @@
 				</div>
 				<div class="pd-step" hidden={step !== 2}>
 				<button type="button" class="pd-back" onclick={() => goTo(1)}><b>←</b> {s().back}</button>
-				<div class="pd-method" role="radiogroup" aria-label={lang.t.delivery}>
-					<label class:on={method === 'delivery'}><input type="radio" bind:group={method} value="delivery" />{lang.t.deliveryHome}</label>
-					<label class:on={method === 'pickup'}><input type="radio" bind:group={method} value="pickup" />{lang.t.deliveryShop}</label>
-				</div>
-				{#if method === 'delivery'}
-					<div class="pd-area">
-						<label><span>{s().area}</span>
-							<select bind:value={area} required>
-								<option value="" disabled>{s().areaPick}</option>
-								{#each catalog.delivery.areas as a (a.id)}<option value={a.id}>{areaLabel(a)}</option>{/each}
-								<option value={OTHER_AREA}>{s().areaOther}</option>
-							</select>
-						</label>
-						{#if area === OTHER_AREA}
-							<label><span>{s().otherCity}</span><input bind:value={city} required maxlength="60" autocomplete="address-level2" placeholder={s().otherCityPh} /></label>
-							<p class="pd-feenote">{s().feeNote}</p>
-						{/if}
-						<button type="button" class="pd-zonebtn" onclick={() => (mapOpen = true)}>{s().seeZone}</button>
-					</div>
-				{:else}
-					<div class="pd-pick">
-						<a class="btn-line pd-mapsbtn" href={mapsUrl} target="_blank" rel="noopener">{s().pickMaps}</a>
-						<div class="pd-pickcard">
-							<img src={catalog.pickup.image} alt={s().pickAlt} loading="lazy" />
-							<div>
-								<h4>{s().pickTitle}</h4>
-								<dl><div><dt>{s().pickAddr}</dt><dd>{lang.tr(catalog.shop.address)}</dd></div><div><dt>{s().pickHours}</dt><dd>{lang.tr(catalog.pickup.hours)}</dd></div></dl>
-							</div>
-						</div>
-					</div>
-				{/if}
-				<div class="pd-qty"><span>{lang.t.quantity}</span><div><button type="button" aria-label={lang.t.decrease} onclick={() => stepQty(-1)}>−</button><input type="number" min="1" max="50" bind:value={qty} aria-label={lang.t.quantity} /><button type="button" aria-label={lang.t.increase} onclick={() => stepQty(1)}>+</button></div></div>
+				<DeliveryFields bind:method bind:area bind:city />
 				<label class="pd-msg"><span>{lang.t.message}</span><textarea bind:value={message} rows="2" maxlength="500" placeholder={lang.t.messagePlaceholder}></textarea></label>
 				<input class="hp" bind:value={website} tabindex="-1" autocomplete="off" aria-hidden="true" />
 				<Turnstile bind:token bind:this={ts} />
@@ -171,7 +161,6 @@
 			{/if}
 		</section>
 	</div>
-	<ZoneMap bind:open={mapOpen} selected={area} onpick={(id) => (area = id)} />
 	<section class="pd-made" use:reveal>
 		<div class="pd-made-in">
 			<div class="pd-made-txt">
@@ -197,3 +186,9 @@
 </main>
 
 {#if status !== 'ok'}<div class="pd-bar" use:portal class:show={sticky} aria-hidden={!sticky}><button type="button" class="btn-solid" tabindex={sticky ? 0 : -1} onclick={toForm}><span>{s().orderNow}</span><b class="pd-bar-price">{money(pack.price)}</b></button></div>{/if}
+<div class="cart-toast" use:portal class:show={toast} role="status" aria-hidden={!toast}>
+	<img src={p.images[0]} alt="" />
+	<div><b>{s().addedToast}</b><small>{lang.tr(p.name)} · {lang.tr(pack.label)}</small></div>
+	<a class="btn-solid" href="/cart" tabindex={toast ? 0 : -1}>{s().viewCart} <b>→</b></a>
+	<button type="button" class="cart-toast-x" aria-label={s().closeMap} tabindex={toast ? 0 : -1} onclick={() => (toast = false)}>✕</button>
+</div>

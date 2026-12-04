@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { drawPetal } from '#lib/petal';
 	let canvas: HTMLCanvasElement;
 	type P = { x: number; y: number; s: number; r: number; vr: number; vy: number; ph: number; c: string };
 	onMount(() => {
@@ -12,12 +13,7 @@
 		const cols = ['rgba(182,109,104,.38)', 'rgba(214,142,146,.42)', 'rgba(236,186,184,.6)', 'rgba(170,147,100,.3)'];
 		const make = (first: boolean): P => ({ x: Math.random() * w, y: first ? Math.random() * h : -24, s: 4 + Math.random() * 7, r: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.024, vy: 0.3 + Math.random() * 0.6, ph: Math.random() * 6.28, c: cols[(Math.random() * cols.length) | 0] });
 		const ps = Array.from({ length: w < 700 ? 10 : 24 }, () => make(true));
-		const petal = (p: P) => {
-			const s = p.s;
-			ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.fillStyle = p.c;
-			ctx.beginPath(); ctx.moveTo(0, -s); ctx.bezierCurveTo(s * 0.95, -s * 0.75, s * 0.75, s * 0.7, 0.14 * s, s); ctx.lineTo(0, s * 0.7); ctx.lineTo(-0.14 * s, s);
-			ctx.bezierCurveTo(-s * 0.75, s * 0.7, -s * 0.95, -s * 0.75, 0, -s); ctx.fill(); ctx.restore();
-		};
+		const petal = (p: P) => drawPetal(ctx, p.x, p.y, p.s, p.r, p.c);
 		const frame = () => {
 			t += 0.016; ctx.clearRect(0, 0, w, h); wind *= 0.96;
 			for (const p of ps) {

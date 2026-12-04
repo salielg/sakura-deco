@@ -5,6 +5,7 @@
 	import { lang } from '#lib/lang.svelte';
 	import { s } from '#lib/shopText';
 	import { frame } from '#lib/scroll';
+	import { cart } from '#lib/cart.svelte';
 
 	let scrolled = $state(false), open = $state(false), hidden = $state(false), last = 0;
 	let linksEl: HTMLElement | undefined = $state();
@@ -62,6 +63,10 @@
 				<button type="button" class:on={lang.code === 'en'} aria-pressed={lang.code === 'en'} aria-label="English" onclick={() => lang.set('en')}>EN</button>
 				<button type="button" class="ar" class:on={lang.code === 'ar'} aria-pressed={lang.code === 'ar'} aria-label="العربية" onclick={() => lang.set('ar')}>ع</button>
 			</div>
+			<a class="nv-cart" href="/cart" class:on={page.url.pathname.startsWith('/cart')} aria-label="{s().cartOpen}{cart.count ? ` (${cart.count})` : ''}">
+				<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8Z" /><path d="M9 8V6.5a3 3 0 0 1 6 0V8" /></svg>
+				{#if cart.count}{#key cart.bumps}<b class="nv-count">{cart.count > 99 ? '99+' : cart.count}</b>{/key}{/if}
+			</a>
 			<a class="nv-cta" href="/shop">{s().order} <b>→</b></a>
 			<button class="nv-burger" type="button" aria-expanded={open} aria-controls="nv-drawer" aria-label={open ? lang.t.menuClose : lang.t.menuOpen} onclick={() => (open = !open)}><span></span><span></span></button>
 		</div>
@@ -86,6 +91,7 @@
 			<button type="button" class:on={lang.code === 'en'} onclick={() => lang.set('en')}>English</button>
 			<button type="button" class="ar" class:on={lang.code === 'ar'} onclick={() => lang.set('ar')}>العربية</button>
 		</div>
+		<a class="btn-line nv-d-cart" href="/cart">{s().cart}{#if cart.count}<b>{cart.count}</b>{/if}</a>
 		<a class="btn-solid nv-d-cta" href="/shop">{s().shopNow} <b>→</b></a>
 		<p>{lang.t.madeIn}</p>
 	</div>
