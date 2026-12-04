@@ -43,7 +43,15 @@
 	const areaLabel = (a: { id: string; zone: string; en: string; ar: string }) => lang.tr(a);
 	const cat = $derived(catalog.categories.find((c) => c.id === p.category));
 	const catName = $derived(cat ? lang.tr(cat) : '');
-	const related = $derived(catalog.products.filter((x) => x.id !== p.id).slice(0, 4));
+	// Same category first, then the rest; the row scrolls, so show them all.
+	const related = $derived(catalog.products.filter((x) => x.id !== p.id).sort((a, b) => Number(b.category === p.category) - Number(a.category === p.category)));
+	const facts = $derived(p.facts?.length ? p.facts.slice(0, 3).map((f) => lang.tr(f)) : [s().madeFact, s().madeFact2, s().madeFact3]);
+	const proc = $derived([[s().p1, s().p1d], [s().p2, s().p2d], [s().p3, s().p3d], [s().p4, s().p4d]]);
+	let rail = $state<HTMLElement>(), atStart = $state(true), atEnd = $state(false);
+	// scrollLeft is negative in RTL, so work with its absolute value.
+	const railCheck = () => { if (!rail) return; const x = Math.abs(rail.scrollLeft); atStart = x < 4; atEnd = x + rail.clientWidth >= rail.scrollWidth - 4; };
+	const railGo = (d: 1 | -1) => { if (!rail) return; const c = rail.querySelector<HTMLElement>('.pcard'); const w = c ? c.offsetWidth + 16 : rail.clientWidth * 0.8; rail.scrollBy({ left: d * w * (lang.code === 'ar' ? -1 : 1), behavior: still ? 'auto' : 'smooth' }); };
+	$effect(() => { if (!rail) return; railCheck(); const ro = new ResizeObserver(railCheck); ro.observe(rail); return () => ro.disconnect(); });
 	let active = $state(0), slide = $state(1);
 	const wa = $derived(`https://wa.me/${catalog.shop.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(`${lang.tr(p.name)} · ${lang.tr(pack.label)} · ${lang.tr(p.colors[colorIdx])}`)}`);
 	const tiles = $derived([
@@ -164,9 +172,27 @@
 		</section>
 	</div>
 	<ZoneMap bind:open={mapOpen} selected={area} onpick={(id) => (area = id)} />
+	<section class="pd-made" use:reveal>
+		<div class="pd-made-in">
+			<div class="pd-made-txt">
+				<span class="pd-kick">{s().madeKick}</span>
+				<h2>{@html s().madeTitle}</h2>
+				<ul class="pd-facts">{#each facts as f, i}<li style:--i={i}><i aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" /></svg></i>{f}</li>{/each}</ul>
+			</div>
+			<ol class="pd-proc">
+				{#each proc as [t, d], i}<li style:--i={i}><b>{String(i + 1).padStart(2, '0')}</b><strong>{t}</strong><span>{d}</span></li>{/each}
+			</ol>
+		</div>
+	</section>
 	<section class="pd-related">
-		<h2 class="words" use:reveal>{lang.t.related}</h2>
-		<div class="grid">{#each related as r, i (r.id)}<ShopCard product={r} tone={i + 1} />{/each}</div>
+		<div class="pd-rel-head">
+			<h2 class="words" use:reveal>{lang.t.related}</h2>
+			<div class="pd-rail-nav">
+				<button type="button" aria-label={s().railPrev} disabled={atStart} onclick={() => railGo(-1)}>←</button>
+				<button type="button" aria-label={s().railNext} disabled={atEnd} onclick={() => railGo(1)}>→</button>
+			</div>
+		</div>
+		<div class="pd-rail" bind:this={rail} onscroll={railCheck}>{#each related as r, i (r.id)}<ShopCard product={r} tone={i + 1} />{/each}</div>
 	</section>
 </main>
 

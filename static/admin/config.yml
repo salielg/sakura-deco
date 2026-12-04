@@ -42,6 +42,12 @@ collections:
             widget: object
             fields: [{ label: English, name: en, widget: string }, { label: Arabic, name: ar, widget: string }]
           - { label: Price (MAD), name: price, widget: number, value_type: int, min: 0 }
+      - label: Quick facts (up to 3 short lines, shown under "Made by hand")
+        name: facts
+        widget: list
+        required: false
+        max: 3
+        fields: [{ label: English, name: en, widget: string }, { label: Arabic, name: ar, widget: string }]
   - name: settings
     label: Shop settings
     files:
