@@ -21,15 +21,16 @@ categories:
 - id: holders
   en: Photo holders
   ar: حوامل الصور
-# Delivery fee by zone (MAD). Neighborhoods point at a zone. Placeholder areas: the owner will correct them.
+# Delivery: one flat fee for every city (MAD), free from `freeFrom` (items total). Pickup is always free.
+# Zones/neighborhoods are kept for now ("right now we deliver in these areas", other places are arranged by phone). They will be removed later.
 delivery:
+  fee: 29
+  freeFrom: 200
   zones:
   - id: z1
-    fee: 10
     en: Zone 1
     ar: المنطقة 1
   - id: z2
-    fee: 20
     en: Zone 2
     ar: المنطقة 2
   areas:

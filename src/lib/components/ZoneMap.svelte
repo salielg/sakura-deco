@@ -53,8 +53,8 @@
 
 	<ul class="zm-legend">
 		{#each catalog.delivery.zones as z, i (z.id)}
-			<li><i class="z{i + 1}"></i><span>{lang.tr(z)}</span><b>{money(z.fee)}</b></li>
+			<li><i class="z{i + 1}"></i><span>{lang.tr(z)}</span></li>
 		{/each}
 	</ul>
-	<button type="button" class="zm-other" class:on={selected === OTHER_AREA} onclick={() => pick(OTHER_AREA)}>{s().areaOther} · {s().toAgree}</button>
+	<button type="button" class="zm-other" class:on={selected === OTHER_AREA} onclick={() => pick(OTHER_AREA)}>{s().areaOther}</button>
 </dialog>
