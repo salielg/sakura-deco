@@ -1,0 +1,21 @@
+order: 5
+category: decor
+images:
+- /img/crescent-arches-with-tray.webp
+name:
+  en: Crescent arches & tray set
+  ar: طقم أقواس الهلال مع الصينية
+desc:
+  en: Three white arches topped with a golden crescent, standing on an oval tray.
+  ar: ثلاثة أقواس بيضاء يعلوها هلال ذهبي، موضوعة على صينية بيضاوية.
+colors:
+- en: White & gold
+  ar: أبيض وذهبي
+  hex: '#f3f0ea'
+packs:
+- id: set
+  qty: 1
+  label:
+    en: Arches & tray
+    ar: الأقواس والصينية
+  price: 39

@@ -30,7 +30,7 @@ collections:
       - label: Colors
         name: colors
         widget: list
-        fields: [{ label: English, name: en, widget: string }, { label: Arabic, name: ar, widget: string }, { label: Swatch, name: hex, widget: color, required: false }]
+        fields: [{ label: English, name: en, widget: string }, { label: Arabic, name: ar, widget: string }, { label: Swatch, name: hex, widget: color, required: false }, { label: Photo for this color (must also be in Photos above), name: image, widget: image, required: false }]
       - label: Packs and prices
         name: packs
         widget: list

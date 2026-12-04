@@ -13,9 +13,11 @@ colors:
 - en: 'White'
   ar: 'أبيض'
   hex: '#f3f0ea'
+  image: /img/dreamy-girl-lotus-set-white.webp
 - en: 'Blush'
   ar: 'وردي فاتح'
   hex: '#f0cfd2'
+  image: /img/dreamy-girl-lotus-set-blush-brushes.webp
 packs:
 - id: set
   qty: 3

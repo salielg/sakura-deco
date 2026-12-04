@@ -1,4 +1,4 @@
-order: 13
+order: 14
 category: vanity
 images:
 - /img/heart-ring-dish-pink.webp
@@ -13,9 +13,11 @@ colors:
 - en: 'Pink'
   ar: 'وردي'
   hex: '#f0cfd2'
+  image: /img/heart-ring-dish-pink.webp
 - en: 'White'
   ar: 'أبيض'
   hex: '#f3f0ea'
+  image: /img/heart-ring-dish-white.webp
 packs:
 - id: single
   qty: 1

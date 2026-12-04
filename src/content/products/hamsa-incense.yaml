@@ -13,15 +13,19 @@ colors:
 - en: 'White'
   ar: 'أبيض'
   hex: '#f3f0ea'
+  image: /img/hamsa-incense-holder-white-pair.webp
 - en: 'Stone grey'
   ar: 'رمادي حجري'
   hex: '#b9b6b0'
+  image: /img/hamsa-incense-holder-grey-tray.webp
 - en: 'Yellow'
   ar: 'أصفر'
   hex: '#e6c35a'
+  image: /img/hamsa-incense-holder-grey-tray.webp
 - en: 'Mint green'
   ar: 'أخضر نعناعي'
   hex: '#a9d5b5'
+  image: /img/hamsa-incense-holder-grey-tray.webp
 packs:
 - id: single
   qty: 1

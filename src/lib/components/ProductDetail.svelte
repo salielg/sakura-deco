@@ -54,13 +54,15 @@
 	$effect(() => { if (!rail) return; railCheck(); const ro = new ResizeObserver(railCheck); ro.observe(rail); return () => ro.disconnect(); });
 	let active = $state(0), slide = $state(1);
 	const wa = $derived(`https://wa.me/${catalog.shop.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(`${lang.tr(p.name)} · ${lang.tr(pack.label)} · ${lang.tr(p.colors[colorIdx])}`)}`);
-	const tiles = $derived([
-		{ src: p.images[0], style: '', label: '' },
-		{ src: p.images[1] ?? p.images[0], style: p.images[1] ? '' : 'transform:scale(1.85);transform-origin:70% 30%', label: lang.t.detail2 },
-		{ src: p.images[2] ?? p.images[0], style: p.images[2] ? '' : 'transform:scale(1.85);transform-origin:28% 76%', label: lang.t.detail3 }
-	]);
+	const tiles = $derived(p.images.map((src) => ({ src, style: '' })));
 	const show = (i: number, d: number) => { slide = d * (lang.code === 'ar' ? -1 : 1); active = i; };
 	const pick = (i: number) => show(i, i > active ? 1 : -1);
+	// A color can point at its own photo (`image` in the product file): choosing it slides the gallery there.
+	const pickColor = (i: number) => {
+		colorIdx = i;
+		const at = p.images.indexOf(p.colors[i].image ?? '');
+		if (at >= 0 && at !== active) pick(at);
+	};
 	const go = (d: 1 | -1) => show((active + d + tiles.length) % tiles.length, d);
 	// Tap or click the photo to see it big. A swipe must not also count as a tap.
 	let lb = $state<HTMLDialogElement>(), lbOpen = $state(false), swiped = false;
@@ -102,7 +104,7 @@
 		status = 'sending';
 		const r = await send({ kind: 'order', product: p.id, pack: pack.id, color: p.colors[colorIdx].en, qty, name, phone, city: method === 'delivery' && area === OTHER_AREA ? city : '', method, area: method === 'delivery' ? area : '', message, website, lang: lang.code, 'cf-turnstile-response': token });
 		// Snapshot the summary before the form resets.
-		if (r.ok) done = { ref: r.ref, method, fee, total, lines: [{ img: p.images[0], name: lang.tr(p.name), detail: `${Number(qty) || 1} × ${lang.tr(pack.label)} · ${lang.tr(p.colors[colorIdx])}`, price: items }] };
+		if (r.ok) done = { ref: r.ref, method, fee, total, lines: [{ img: p.colors[colorIdx].image ?? p.images[0], name: lang.tr(p.name), detail: `${Number(qty) || 1} × ${lang.tr(pack.label)} · ${lang.tr(p.colors[colorIdx])}`, price: items }] };
 		status = r.ok ? 'ok' : 'err';
 		if (r.ok) { name = phone = area = city = message = ''; qty = 1; step = 1; }
 		ts?.reset();
@@ -124,8 +126,8 @@
 					<span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" /></svg></span>
 				</button>
 			</div>
-			<div class="pd-thumbs">{#each tiles as tile, i}<button type="button" aria-label="{lang.tr(p.name)} {i + 1}" aria-pressed={active === i} onclick={() => pick(i)}><img src={tile.src} alt="" style={tile.style} /></button>{/each}</div>
-			<div class="pd-dots">{#each tiles as _, i}<button type="button" aria-label="{lang.tr(p.name)} {i + 1}" aria-current={active === i} onclick={() => pick(i)}></button>{/each}</div>
+			{#if tiles.length > 1}<div class="pd-thumbs">{#each tiles as tile, i}<button type="button" aria-label="{lang.tr(p.name)} {i + 1}" aria-pressed={active === i} onclick={() => pick(i)}><img src={tile.src} alt="" style={tile.style} /></button>{/each}</div>
+			<div class="pd-dots">{#each tiles as _, i}<button type="button" aria-label="{lang.tr(p.name)} {i + 1}" aria-current={active === i} onclick={() => pick(i)}></button>{/each}</div>{/if}
 			<dialog class="lb" bind:this={lb} onclose={() => (lbOpen = false)} onclick={(e) => { if (e.target === lb) lbOpen = false; }} onkeydown={lbKey} aria-label={lang.tr(p.name)}>
 				<button type="button" class="lb-x" aria-label={s().closeLb} onclick={() => (lbOpen = false)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
 				{#if tiles.length > 1}
@@ -142,7 +144,7 @@
 			{#key items}<p class="pd-price bump">{money(pack.price)}</p>{/key}
 			<p class="pd-desc">{lang.tr(p.desc)}</p>
 			<div class="pd-block"><p class="pd-label">{lang.t.color}: <b>{lang.tr(p.colors[colorIdx])}</b></p>
-				<div class="pd-swatches">{#each p.colors as c, i}<button type="button" aria-label={lang.tr(c)} aria-pressed={colorIdx === i} onclick={() => (colorIdx = i)}><i style:background={c.hex ?? '#e6dfd3'}></i></button>{/each}</div></div>
+				<div class="pd-swatches">{#each p.colors as c, i}<button type="button" aria-label={lang.tr(c)} aria-pressed={colorIdx === i} onclick={() => pickColor(i)}><i style:background={c.hex ?? '#e6dfd3'}></i></button>{/each}</div></div>
 			<div class="pd-block"><p class="pd-label">{lang.t.pack}</p>
 				<div class="pd-packs">{#each p.packs as k, i}<button type="button" aria-pressed={packIdx === i} onclick={() => (packIdx = i)}><span class="pk-ico" aria-hidden="true">{#each Array(icons(k.qty)) as _}<i></i>{/each}{#if k.qty > 6}<em>+{k.qty - 6}</em>{/if}</span><strong>{lang.tr(k.label)}</strong><small>{money(k.price)}</small></button>{/each}</div></div>
 			<div class="pd-buy">

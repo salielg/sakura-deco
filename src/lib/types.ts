@@ -1,5 +1,5 @@
 export type Text = { en: string; ar: string };
-export type Color = Text & { hex?: string };
+export type Color = Text & { hex?: string; image?: string };
 export interface Pack { id: string; qty: number; label: Text; price: number }
 export interface Zone extends Text { id: string }
 export interface Area extends Text { id: string; zone: string }

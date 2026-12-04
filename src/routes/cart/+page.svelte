@@ -50,7 +50,7 @@
 			message, website, lang: lang.code, 'cf-turnstile-response': token
 		});
 		if (res.ok) {
-			done = { ref: res.ref, method, fee, total, lines: rows.map(({ l, r }) => ({ img: r.p.images[0], name: lang.tr(r.p.name), detail: `${l.qty} × ${detail(r)}`, price: r.k.price * l.qty })) };
+			done = { ref: res.ref, method, fee, total, lines: rows.map(({ l, r }) => ({ img: r.c.image ?? r.p.images[0], name: lang.tr(r.p.name), detail: `${l.qty} × ${detail(r)}`, price: r.k.price * l.qty })) };
 			cart.clear();
 			name = phone = area = city = message = '';
 		}
@@ -88,7 +88,7 @@
 				<ul class="ct-lines">
 					{#each rows as { l, i, r, key } (key)}
 						<li class="ct-line" animate:flip={{ duration: still ? 0 : 350 }} out:fly={{ x: lang.code === 'ar' ? 40 : -40, duration: still ? 0 : 260 }} style:--hex={r.c.hex ?? '#e6dfd3'}>
-							<a class="ct-img" href="/product/{r.p.id}"><img src={r.p.images[0]} alt={lang.tr(r.p.name)} loading="lazy" /></a>
+							<a class="ct-img" href="/product/{r.p.id}"><img src={r.c.image ?? r.p.images[0]} alt={lang.tr(r.p.name)} loading="lazy" /></a>
 							<div class="ct-info">
 								<a class="ct-name" href="/product/{r.p.id}">{lang.tr(r.p.name)}</a>
 								<p class="ct-detail"><i aria-hidden="true"></i>{detail(r)}</p>

@@ -16,15 +16,19 @@ colors:
 - en: 'White'
   ar: 'أبيض'
   hex: '#f3f0ea'
+  image: /img/pumpkin-candle-white.webp
 - en: 'Orange'
   ar: 'برتقالي'
   hex: '#e8812f'
+  image: /img/pumpkin-candle-orange-lit.webp
 - en: 'Black'
   ar: 'أسود'
   hex: '#2b2b2b'
+  image: /img/pumpkin-candles-orange-black-white.webp
 - en: 'Pink'
   ar: 'وردي'
   hex: '#d98b95'
+  image: /img/pumpkin-candle-pink.webp
 packs:
 - id: single
   qty: 1
