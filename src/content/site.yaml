@@ -11,18 +11,15 @@ address:
   en: Tailor shop Sidi Moussa, Salé
   ar: محل الخياطة سيدي موسى، سلا
 categories:
-- id: incense
-  en: Incense holders
-  ar: حوامل البخور
 - id: candles
-  en: Candle jars
-  ar: الشموع
-- id: bowls
-  en: Bowls & dishes
-  ar: الأوعية والأطباق
-- id: holders
-  en: Photo holders
-  ar: حوامل الصور
+  en: Candles & incense
+  ar: الشموع والبخور
+- id: vanity
+  en: Jewelry & vanity
+  ar: المجوهرات والتسريحة
+- id: decor
+  en: Table decor
+  ar: ديكور الطاولة
 # Delivery: one flat fee for every city (MAD), free from `freeFrom` (items total). Pickup is always free.
 # Zones/neighborhoods are kept for now ("right now we deliver in these areas", other places are arranged by phone). They will be removed later.
 delivery:

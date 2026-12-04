@@ -1,0 +1,21 @@
+order: 7
+category: decor
+images:
+- /img/lotus-bowl-heart-photo-holder-pink.webp
+name:
+  en: 'Lotus bowl & heart photo holder'
+  ar: 'وعاء اللوتس وحامل الصور بالقلب'
+desc:
+  en: 'A pink lotus bowl and a speckled heart photo holder on a white oval tray.'
+  ar: 'وعاء لوتس وردي وحامل صور على شكل قلب منقّط فوق صينية بيضاوية بيضاء.'
+colors:
+- en: 'Blush pink'
+  ar: 'وردي فاتح'
+  hex: '#f0cfd2'
+packs:
+- id: set
+  qty: 3
+  label:
+    en: 'Full set'
+    ar: 'الطقم الكامل'
+  price: 35

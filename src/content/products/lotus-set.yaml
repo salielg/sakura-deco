@@ -1,34 +1,21 @@
-order: 3
-category: bowls
+order: 4
+category: vanity
 images:
-- /img/lotus.webp
+- /img/lotus-bowl-and-jar-set-white.webp
 name:
-  en: Lotus bowl & tray set
-  ar: 'طقم اللوتس: وعاء وصينية'
+  en: 'Lotus bowl & jar set'
+  ar: 'طقم وعاء اللوتس والعلبة'
 desc:
-  en: A lotus bowl and lidded pot on an oval tray, for the table or the vanity.
-  ar: وعاء على شكل زهرة لوتس وعلبة بغطاء فوق صينية بيضاوية، للطاولة أو التسريحة.
+  en: 'A lotus bowl and a lidded jar on an oval tray, for the table or the vanity.'
+  ar: 'وعاء على شكل زهرة لوتس وعلبة بغطاء فوق صينية بيضاوية، للطاولة أو للتسريحة.'
 colors:
-- en: Cream
-  ar: كريمي
-  hex: '#efe6d6'
+- en: 'White'
+  ar: 'أبيض'
+  hex: '#f3f0ea'
 packs:
-- id: bowl
-  qty: 1
-  label:
-    en: Bowl only
-    ar: الوعاء فقط
-  price: 60
 - id: set
   qty: 3
   label:
-    en: Full set
-    ar: الطقم الكامل
-  price: 150
-facts:
-- en: Lotus bowl, lidded pot and oval tray
-  ar: وعاء لوتس وعلبة بغطاء وصينية بيضاوية
-- en: Made for the table or the vanity
-  ar: للطاولة أو للتسريحة
-- en: Take the bowl alone or the full set
-  ar: اختاروا الوعاء وحده أو الطقم كاملًا
+    en: 'Full set'
+    ar: 'الطقم الكامل'
+  price: 30

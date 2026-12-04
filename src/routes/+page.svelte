@@ -6,7 +6,7 @@
 	import ShopCard from '#lib/components/ShopCard.svelte';
 	const all = catalog.products;
 	const pick = (id: string, i: number) => all.find((p) => p.id === id) ?? all[i % all.length];
-	const A = pick('hamsa-incense', 0), B = pick('heart-photo-holder', 1), C = pick('ornament-candle', 2), D = pick('lotus-set', 3);
+	const A = pick('dreamy-girl-set', 0), B = pick('pumpkin-candle', 1), C = pick('hamsa-incense', 2), D = pick('lotus-set', 3);
 	const featured = all.slice(0, 4);
 	const cats = $derived(catalog.categories.map((c) => ({ ...c, items: all.filter((p) => p.category === c.id) })).filter((c) => c.items.length));
 	const wa = `https://wa.me/${catalog.shop.whatsapp.replace(/\D/g, '')}`;

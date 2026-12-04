@@ -1,0 +1,21 @@
+order: 8
+category: decor
+images:
+- /img/ribbed-vase-and-jar-set-white.webp
+name:
+  en: 'Ribbed vase & jar set'
+  ar: 'طقم المزهرية المضلعة والعلبة'
+desc:
+  en: 'A ribbed vase and a lidded jar with gold touches, on an oval tray.'
+  ar: 'مزهرية مضلعة وعلبة بغطاء بلمسات ذهبية فوق صينية بيضاوية.'
+colors:
+- en: 'White'
+  ar: 'أبيض'
+  hex: '#f3f0ea'
+packs:
+- id: set
+  qty: 3
+  label:
+    en: 'Full set'
+    ar: 'الطقم الكامل'
+  price: 35

@@ -1,37 +1,21 @@
-order: 4
-category: holders
+order: 6
+category: decor
 images:
-- /img/hearts.webp
+- /img/heart-photo-holder-ornament-jar-tray.webp
 name:
-  en: Heart photo holder
-  ar: حامل صور على شكل قلب
+  en: 'Heart photo holder set'
+  ar: 'طقم حامل الصور بالقلب'
 desc:
-  en: A small heart with a slot for a polaroid or a card.
-  ar: قلب صغير بفتحة لصورة بولارويد أو بطاقة.
+  en: 'A heart that holds a polaroid or a card, next to an ornament-shaped lidded jar on an oval tray.'
+  ar: 'قلب يحمل صورة بولارويد أو بطاقة، بجانب علبة بغطاء على شكل كرة زينة فوق صينية بيضاوية.'
 colors:
-- en: Blush
-  ar: وردي فاتح
-  hex: '#f0cfd2'
-- en: Dusty rose
-  ar: وردي ترابي
-  hex: '#c99ba0'
+- en: 'White'
+  ar: 'أبيض'
+  hex: '#f3f0ea'
 packs:
-- id: single
-  qty: 1
+- id: set
+  qty: 3
   label:
-    en: Single
-    ar: قطعة واحدة
-  price: 35
-- id: pair
-  qty: 2
-  label:
-    en: Pair
-    ar: زوج
-  price: 60
-facts:
-- en: A slot for a polaroid or a card
-  ar: فتحة لصورة بولارويد أو بطاقة
-- en: Sits on a shelf, a desk or a nightstand
-  ar: يناسب الرفّ أو المكتب أو جانب السرير
-- en: Cast one by one, so each is unique
-  ar: يُصبّ قطعةً قطعة، فلكل واحدة طابعها
+    en: 'Full set'
+    ar: 'الطقم الكامل'
+  price: 30

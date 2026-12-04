@@ -1,0 +1,21 @@
+order: 10
+category: candles
+images:
+- /img/lotus-candle-bowl-oval-tray-white.webp
+name:
+  en: 'Lotus candle & tray'
+  ar: 'شمعة اللوتس مع صينية'
+desc:
+  en: 'A candle in a lotus-shaped bowl on an oval tray. The tray also holds jewelry.'
+  ar: 'شمعة داخل وعاء على شكل زهرة لوتس فوق صينية بيضاوية. تصلح الصينية أيضًا للمجوهرات.'
+colors:
+- en: 'White'
+  ar: 'أبيض'
+  hex: '#f3f0ea'
+packs:
+- id: set
+  qty: 2
+  label:
+    en: 'Candle & tray'
+    ar: 'الشمعة والصينية'
+  price: 39

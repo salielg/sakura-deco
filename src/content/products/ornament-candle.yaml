@@ -1,34 +1,21 @@
-order: 2
+order: 9
 category: candles
 images:
-- /img/ornament.webp
+- /img/ornament-candle-jar-white-gold.webp
 name:
-  en: Ornament candle jar
-  ar: شمعة على شكل كرة زينة
+  en: 'Ornament candle jar'
+  ar: 'علبة شمعة على شكل كرة زينة'
 desc:
-  en: A ribbed ball with a gold-tone lid. Lights as a candle, closes as decor.
-  ar: كرة مضلّعة بغطاء ذهبي اللون. تُشعَل كشمعة، وتُغلق لتصبح قطعة ديكور.
+  en: 'A ribbed ornament-shaped jar with a golden cap, with a candle inside.'
+  ar: 'علبة مضلعة على شكل كرة زينة بغطاء ذهبي، بداخلها شمعة.'
 colors:
-- en: White & gold
-  ar: أبيض وذهبي
-  hex: '#f3efe8'
+- en: 'White'
+  ar: 'أبيض'
+  hex: '#f3f0ea'
 packs:
 - id: single
   qty: 1
   label:
-    en: Single
-    ar: قطعة واحدة
-  price: 70
-- id: trio
-  qty: 3
-  label:
-    en: Set of 3
-    ar: طقم من 3
-  price: 190
-facts:
-- en: Ribbed ball with a gold-tone lid
-  ar: كرة مضلّعة بغطاء بلون ذهبي
-- en: Lights as a candle, closes as decor
-  ar: شمعة حين تُشعل، وزينة حين تُغلق
-- en: Cast one by one, so each is unique
-  ar: يُصبّ قطعةً قطعة، فلكل واحدة طابعها
+    en: 'Single'
+    ar: 'قطعة واحدة'
+  price: 29

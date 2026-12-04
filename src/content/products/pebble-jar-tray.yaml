@@ -1,0 +1,21 @@
+order: 12
+category: vanity
+images:
+- /img/pebble-jar-and-oval-tray-grey-gold.webp
+name:
+  en: 'Pebble jar & tray'
+  ar: 'علبة الحصاة مع صينية'
+desc:
+  en: 'A lidded pebble-shaped jar on an oval tray, speckled with gold.'
+  ar: 'علبة بغطاء على شكل حصاة فوق صينية بيضاوية، مرشوشة بلمسات ذهبية.'
+colors:
+- en: 'Stone grey'
+  ar: 'رمادي حجري'
+  hex: '#a9adb3'
+packs:
+- id: set
+  qty: 2
+  label:
+    en: 'Jar & tray'
+    ar: 'العلبة والصينية'
+  price: 25

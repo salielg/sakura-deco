@@ -1,0 +1,21 @@
+order: 11
+category: decor
+images:
+- /img/ribbed-vase-and-girl-bust-round-tray.webp
+name:
+  en: 'Vase & girl set'
+  ar: 'طقم المزهرية والفتاة'
+desc:
+  en: 'A ribbed vase and a girl bust with gold details, on a round tray.'
+  ar: 'مزهرية مضلعة وتمثال فتاة بتفاصيل ذهبية فوق صينية دائرية.'
+colors:
+- en: 'White & gold'
+  ar: 'أبيض وذهبي'
+  hex: '#f3f0ea'
+packs:
+- id: set
+  qty: 3
+  label:
+    en: 'Full set'
+    ar: 'الطقم الكامل'
+  price: 40

@@ -1,37 +1,37 @@
-order: 1
-category: incense
+order: 3
+category: candles
 images:
-- /img/hamsa.webp
+- /img/hamsa-incense-holder-grey-tray.webp
+- /img/hamsa-incense-holder-white-pair.webp
 name:
-  en: Hamsa incense holder
-  ar: حامل بخور على شكل خمسة
+  en: 'Hamsa incense holder'
+  ar: 'حامل بخور على شكل خمسة'
 desc:
-  en: Hand-cast with engraved sun and eye details. Holds one stick, catches the ash.
-  ar: مصبوب يدويًا بنقوش الشمس والعين. يحمل عود بخور واحدًا ويجمع رماده.
+  en: 'Hand-cast with engraved sun and eye details. Holds one stick, catches the ash.'
+  ar: 'مصبوب يدويًا بنقوش الشمس والعين. يحمل عودًا واحدًا ويجمع الرماد.'
 colors:
-- en: Stone grey
-  ar: رمادي حجري
+- en: 'White'
+  ar: 'أبيض'
+  hex: '#f3f0ea'
+- en: 'Stone grey'
+  ar: 'رمادي حجري'
   hex: '#b9b6b0'
-- en: Cream
-  ar: كريمي
-  hex: '#efe6d6'
+- en: 'Yellow'
+  ar: 'أصفر'
+  hex: '#e6c35a'
+- en: 'Mint green'
+  ar: 'أخضر نعناعي'
+  hex: '#a9d5b5'
 packs:
 - id: single
   qty: 1
   label:
-    en: Single
-    ar: قطعة واحدة
-  price: 45
+    en: 'Single'
+    ar: 'قطعة واحدة'
+  price: 20
 - id: pair
   qty: 2
   label:
-    en: Pair
-    ar: زوج
-  price: 80
-facts:
-- en: Engraved sun and eye details
-  ar: نقوش الشمس والعين محفورة يدويًا
-- en: Holds one stick and catches the ash
-  ar: يحمل عودًا واحدًا ويجمع الرماد
-- en: Cast one by one, so each is unique
-  ar: يُصبّ قطعةً قطعة، فلكل واحدة طابعها
+    en: 'Pair'
+    ar: 'زوج'
+  price: 40

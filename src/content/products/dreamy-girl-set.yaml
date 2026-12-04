@@ -1,0 +1,25 @@
+order: 1
+category: vanity
+images:
+- /img/dreamy-girl-lotus-set-white.webp
+- /img/dreamy-girl-lotus-set-blush-brushes.webp
+name:
+  en: 'Dreamy girl & lotus bowl set'
+  ar: 'طقم الفتاة الحالمة ووعاء اللوتس'
+desc:
+  en: 'A dreaming girl bust and a lotus bowl on an oval tray. The bust holds makeup brushes, the bowl keeps the small things.'
+  ar: 'تمثال فتاة حالمة ووعاء على شكل زهرة لوتس فوق صينية بيضاوية. التمثال يحمل فراشي المكياج والوعاء يحفظ الأشياء الصغيرة.'
+colors:
+- en: 'White'
+  ar: 'أبيض'
+  hex: '#f3f0ea'
+- en: 'Blush'
+  ar: 'وردي فاتح'
+  hex: '#f0cfd2'
+packs:
+- id: set
+  qty: 3
+  label:
+    en: 'Full set'
+    ar: 'الطقم الكامل'
+  price: 39

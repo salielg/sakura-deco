@@ -1,28 +1,25 @@
-order: 5
-category: bowls
+order: 13
+category: vanity
 images:
-- /img/ring-dish.webp
+- /img/heart-ring-dish-pink.webp
+- /img/heart-ring-dish-white.webp
 name:
-  en: Heart ring dish
-  ar: طبق خواتم بنقش القلوب
+  en: 'Heart ring dish'
+  ar: 'صحن الخواتم بالقلوب'
 desc:
-  en: Glossy dish with slots for rings, painted with tiny red hearts.
-  ar: طبق لامع بفتحات للخواتم، مزيّن بقلوب حمراء صغيرة.
+  en: 'A round dish with a slot for every ring, dotted with little red hearts.'
+  ar: 'صحن دائري بفتحة لكل خاتم، مزيّن بقلوب حمراء صغيرة.'
 colors:
-- en: White
-  ar: أبيض
-  hex: '#f7f5f1'
+- en: 'Pink'
+  ar: 'وردي'
+  hex: '#f0cfd2'
+- en: 'White'
+  ar: 'أبيض'
+  hex: '#f3f0ea'
 packs:
 - id: single
   qty: 1
   label:
-    en: Single
-    ar: قطعة واحدة
-  price: 55
-facts:
-- en: Slots that keep your rings in place
-  ar: فتحات تحفظ خواتمكم في مكانها
-- en: Glossy finish with tiny painted hearts
-  ar: لمسة لامعة وقلوب صغيرة مرسومة باليد
-- en: Cast one by one, so each is unique
-  ar: يُصبّ قطعةً قطعة، فلكل واحدة طابعها
+    en: 'Single'
+    ar: 'قطعة واحدة'
+  price: 20

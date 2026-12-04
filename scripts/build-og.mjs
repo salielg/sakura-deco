@@ -92,9 +92,9 @@ function productCard(p, index) {
 }
 
 function defaultCard() {
-	const ids = ['hamsa-incense', 'heart-photo-holder', 'ornament-candle'];
+	const ids = ['dreamy-girl-set', 'pumpkin-candle', 'hamsa-incense'];
 	const picks = ids.map((id) => products.find((p) => p.id === id)).filter(Boolean);
-	for (const p of products) if (picks.length < 3 && !picks.includes(p) && p.id !== '9560417405df') picks.push(p);
+	for (const p of products) if (picks.length < 3 && !picks.includes(p)) picks.push(p);
 	const cw = 158, gap = 20, ch = 360, startX = 650;
 	const ys = [170, 80, 150];
 	const arches = picks.slice(0, 3).map((p, i) => {
@@ -129,7 +129,7 @@ const manifest = {};
 const jobs = [];
 
 // The hash covers everything the card shows, so any visible change gives a new ?v= value.
-const defaultPicks = ['hamsa-incense', 'heart-photo-holder', 'ornament-candle'].map((id) => products.find((p) => p.id === id)).filter(Boolean);
+const defaultPicks = ['dreamy-girl-set', 'pumpkin-candle', 'hamsa-incense'].map((id) => products.find((p) => p.id === id)).filter(Boolean);
 jobs.push({ id: 'default', hash: short(JSON.stringify([VERSION, domain, defaultPicks.map((p) => [p.id, short(fileBytes(p.images[0]))]), short(fileBytes('/logo.png'))])), svg: () => defaultCard() });
 products.forEach((p, i) => {
 	if (!p.images?.length || !p.packs?.length) { console.warn(`og: skipped ${p.id} (needs a photo and a pack)`); return; }

@@ -1,0 +1,22 @@
+order: 5
+category: decor
+images:
+- /img/crescent-arches-set-white-tray.webp
+- /img/crescent-arches-white-gold-moon.webp
+name:
+  en: 'Crescent arches set'
+  ar: 'طقم أقواس الهلال'
+desc:
+  en: 'White arches topped with a golden crescent, standing on an oval tray.'
+  ar: 'أقواس بيضاء يعلوها هلال ذهبي، موضوعة على صينية بيضاوية.'
+colors:
+- en: 'White & gold'
+  ar: 'أبيض وذهبي'
+  hex: '#f3f0ea'
+packs:
+- id: set
+  qty: 1
+  label:
+    en: 'Set'
+    ar: 'الطقم'
+  price: 39
