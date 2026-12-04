@@ -1,85 +1,76 @@
-# Shop settings. Editable at /admin
 currency: MAD
-# The public address of the shop. Share cards, canonical links and og:url are built from this, so it is the only place to change if the domain ever moves.
 url: https://sakuradeco.shop
-turnstileSiteKey: "0x4AAAAAAGfnXaRur4My-r0F"
-whatsapp: '+212600000000'
-# Show WhatsApp buttons (hero, footer, product page). Set to true to bring them back.
+turnstileSiteKey: 0x4AAAAAAGfnXaRur4My-r0F
+whatsapp: '+212777631363'
 showWhatsapp: false
-instagram: 'https://www.instagram.com/sakuradeco_1'
-address:
-  en: Tailor shop Sidi Moussa, Salé
-  ar: محل الخياطة سيدي موسى، سلا
-# Coming soon: while `enabled` is true, every page of the shop shows a teaser instead (the owner can still look around with /?preview).
-# Toggle it in /admin. Saving rebuilds the site, so it takes a minute or two to switch. `launchDate` is optional and adds a countdown (Morocco time).
+instagram: https://www.instagram.com/sakuradeco_1
+heroYoutube: yZSN-tWHO0E
+heroVideo: ''
+pickup:
+  holdDays: 3
+  mapsUrl: https://maps.app.goo.gl/8waSDBnxDEknsfFM8
+  image: /img/shop-placeholder.svg
+  hours:
+    en: Monday to Saturday, 10:00 to 19:00
+    ar: من الإثنين إلى السبت، 10:00 إلى 19:00
 comingSoon:
   enabled: false
-  launchDate: ''
+  launchDate: 2026-12-05T00:00:00
   title:
     en: Something handmade is blooming.
     ar: شيءٌ مصنوع يدويًا يزهر قريبًا.
   message:
     en: Sakura Déco is getting ready to open. Hand-cast decor from Morocco, made in small batches. Come back soon.
     ar: يستعد ساكورا ديكو للافتتاح. ديكور مصبوب يدويًا من المغرب، يُصنع بكميات صغيرة. عودوا إلينا قريبًا.
+address:
+  en: Tailor shop Sidi Moussa, Salé
+  ar: محل الخياطة سيدي موسى، سلا
 categories:
-- id: candles
-  en: Candles & incense
-  ar: الشموع والبخور
-- id: vanity
-  en: Jewelry & vanity
-  ar: المجوهرات والتسريحة
-- id: decor
-  en: Table decor
-  ar: ديكور الطاولة
-# Delivery: one flat fee for every city (MAD), free from `freeFrom` (items total). Pickup is always free.
-# Zones/neighborhoods are kept for now ("right now we deliver in these areas", other places are arranged by phone). They will be removed later.
+  - id: candles
+    en: Candles & incense
+    ar: الشموع والبخور
+  - id: vanity
+    en: Jewelry & vanity
+    ar: المجوهرات والتسريحة
+  - id: decor
+    en: Table decor
+    ar: ديكور الطاولة
 delivery:
+  areas:
+    - ar: سيدي موسى
+      en: Sidi Moussa
+      id: sidi-moussa
+      zone: z1
+    - ar: تابريكت
+      en: Tabriquet
+      id: tabriquet
+      zone: z1
+    - ar: حي السلام
+      en: Hay Salam
+      id: hay-salam
+      zone: z1
+    - ar: بطانة
+      en: Bettana
+      id: bettana
+      zone: z2
+    - ar: المدينة العتيقة
+      en: Medina
+      id: medina
+      zone: z2
+    - ar: حي كريمة
+      en: Hay Karima
+      id: hay-karima
+      zone: z2
+    - ar: لمريسة
+      en: Lamrissa
+      id: lamrissa
+      zone: z2
   fee: 29
   freeFrom: 200
   zones:
-  - id: z1
-    en: Zone 1
-    ar: المنطقة 1
-  - id: z2
-    en: Zone 2
-    ar: المنطقة 2
-  areas:
-  - id: sidi-moussa
-    zone: z1
-    en: Sidi Moussa
-    ar: سيدي موسى
-  - id: tabriquet
-    zone: z1
-    en: Tabriquet
-    ar: تابريكت
-  - id: hay-salam
-    zone: z1
-    en: Hay Salam
-    ar: حي السلام
-  - id: bettana
-    zone: z2
-    en: Bettana
-    ar: بطانة
-  - id: medina
-    zone: z2
-    en: Medina
-    ar: المدينة العتيقة
-  - id: hay-karima
-    zone: z2
-    en: Hay Karima
-    ar: حي كريمة
-  - id: lamrissa
-    zone: z2
-    en: Lamrissa
-    ar: لمريسة
-# Pickup card. Leave mapsUrl empty to search the address on Google Maps. image: replace with a real photo of the shop.
-pickup:
-  # How many days a customer has to collect a pickup order after our confirmation call. After that the order is cancelled. Change the number here only.
-  holdDays: 3
-  mapsUrl: 'https://maps.app.goo.gl/8waSDBnxDEknsfFM8'
-  image: /img/shop-placeholder.svg
-  hours:
-    en: Monday to Saturday, 10:00 to 19:00
-    ar: من الإثنين إلى السبت، 10:00 إلى 19:00
-heroYoutube: yZSN-tWHO0E
-heroVideo: ""
+    - ar: المنطقة 1
+      en: Zone 1
+      id: z1
+    - ar: المنطقة 2
+      en: Zone 2
+      id: z2
