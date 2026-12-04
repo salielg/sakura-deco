@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { lang } from '#lib/lang.svelte';
+	import { s } from '#lib/shopText';
 </script>
 
-<main class="product-main" style="text-align:center;padding-block:6rem"><h1 style="font:400 8rem var(--font-display)">{page.status}</h1><p>{lang.t.notFound}</p><p><a class="text-link" href="/">{lang.t.browse}</a></p></main>
+<main class="nf"><span>{page.status}</span><h1>{s().nf}</h1><a class="btn-solid" href="/shop">{s().seeAll} <b>→</b></a><a class="see-all" href="/">{s().home}</a></main>

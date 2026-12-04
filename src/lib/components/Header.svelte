@@ -13,7 +13,7 @@
 </script>
 
 <header class="site-header" class:is-scrolled={scrolled} class:menu-open={open} class:is-hidden={hidden}>
-	<a class="wordmark" href="/" aria-label="Sakura Déco"><img src="/logo.png" alt="Sakura Déco" /></a>
+	<a class="wordmark" href="/" aria-label="Sakura Déco"><img src="/logo.webp" alt="Sakura Déco" /></a>
 	<nav class="main-nav" aria-label="Main">
 		<a href="/shop">{lang.t.navCollection}</a>
 		<a href="/#story">{lang.t.navStory}</a>

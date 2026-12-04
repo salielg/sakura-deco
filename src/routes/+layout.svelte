@@ -4,6 +4,8 @@
 	import '../shop.css';
 	import '../home.css';
 	import '../life.css';
+	import '../product.css';
+	import { s } from '#lib/shopText';
 	import { onMount } from 'svelte';
 	import { afterNavigate } from '$app/navigation';
 	import { lang } from '#lib/lang.svelte';
@@ -26,6 +28,7 @@
 	afterNavigate((n) => { if (n.type !== 'popstate') scrollTo({ top: 0, behavior: 'instant' }); });
 </script>
 
+<svelte:head><meta name="description" content={s().metaDesc} /><meta property="og:type" content="website" /><meta property="og:site_name" content="Sakura Déco" /><meta property="og:description" content={s().metaDesc} /></svelte:head>
 <div id="top"></div>
 <div class="reading-progress" aria-hidden="true"><i bind:this={progress}></i></div>
 <Petals />

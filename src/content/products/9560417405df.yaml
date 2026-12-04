@@ -1,8 +1,8 @@
 order: 1
 category: incense
 images:
-  - /img/test.jpg
-  - /img/lotus.png
+  - /img/test.webp
+  - /img/lotus.webp
 name:
   en: test
   ar: test

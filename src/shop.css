@@ -35,7 +35,7 @@ html[dir=rtl] .see-all:hover b{transform:translateX(-5px)}
 .see-all.big{display:none}
 
 /* shop page */
-.shop{padding:calc(var(--header-h,80px) + 3rem) var(--page-gutter) 6rem;min-height:100vh;background:linear-gradient(180deg,#f8ece6,#eee8dc 420px)}
+.shop{padding:3rem var(--page-gutter) 6rem;min-height:100vh;background:linear-gradient(180deg,#f8ece6,#eee8dc 420px)}
 .shop-head p:last-child{max-width:46ch;color:#6b5f52;font-size:1.05rem;margin-block-start:1.2rem}
 .shop-bar{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin:2.5rem 0;position:sticky;top:calc(var(--header-h,80px) - 8px);z-index:5;padding:.8rem 0;background:#f6ebe3e6;backdrop-filter:blur(8px)}
 .chips{display:flex;gap:.5rem;flex-wrap:wrap}
