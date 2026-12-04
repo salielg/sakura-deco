@@ -15,7 +15,7 @@ export const catalog: Catalog = {
 	currency: site.currency, turnstileSiteKey: site.turnstileSiteKey,
 	shop: { whatsapp: String(site.whatsapp), showWhatsapp: site.showWhatsapp === true, instagram: site.instagram || '', address: site.address },
 	delivery: { fee: Number(site.delivery?.fee ?? 29), freeFrom: Number(site.delivery?.freeFrom ?? 200), zones: site.delivery?.zones ?? [], areas: site.delivery?.areas ?? [] },
-	pickup: { mapsUrl: String(site.pickup?.mapsUrl || ''), image: String(site.pickup?.image || ''), hours: site.pickup?.hours ?? { en: '', ar: '' } },
+	pickup: { holdDays: Math.max(1, Number(site.pickup?.holdDays ?? 3)), mapsUrl: String(site.pickup?.mapsUrl || ''), image: String(site.pickup?.image || ''), hours: site.pickup?.hours ?? { en: '', ar: '' } },
 	categories: site.categories, products,
 	hero: { youtube: String(site.heroYoutube || ''), video: String(site.heroVideo || '') }
 };

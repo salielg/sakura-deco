@@ -228,3 +228,8 @@ html[dir=rtl] .pd-facts li{font-size:16px}
 /* fixes: the mouse-only lens sat 4px past the screen edge (scrollable in RTL); the generic RTL arrow flip mirrored the bar price */
 @media(hover:none),(max-width:900px){.pd-lens{display:none}}
 html[dir=rtl] .pd-bar .btn-solid b.pd-bar-price{scale:none}
+
+/* v7: pickup window note */
+.pd-hold{margin:0;display:flex;gap:.5rem;align-items:baseline;flex-wrap:wrap;font-size:13px;line-height:1.55;color:#5f5347;background:color-mix(in srgb,var(--apricot,#f2b27a) 22%,#fff);border-radius:14px;padding:.7rem .9rem}
+.pd-hold b{font:600 10.5px var(--font-body,'DM Sans');letter-spacing:.12em;text-transform:uppercase;color:#7a6b5d}
+html[dir=rtl] .pd-hold b{letter-spacing:0;text-transform:none;font-size:13px}

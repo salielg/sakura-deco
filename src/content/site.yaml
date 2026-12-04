@@ -66,6 +66,8 @@ delivery:
     ar: لمريسة
 # Pickup card. Leave mapsUrl empty to search the address on Google Maps. image: replace with a real photo of the shop.
 pickup:
+  # How many days a customer has to collect a pickup order after our confirmation call. After that the order is cancelled. Change the number here only.
+  holdDays: 3
   mapsUrl: ''
   image: /img/shop-placeholder.svg
   hours:

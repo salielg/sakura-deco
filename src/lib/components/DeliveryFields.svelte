@@ -38,6 +38,7 @@
 				<dl><div><dt>{s().pickAddr}</dt><dd>{lang.tr(catalog.shop.address)}</dd></div><div><dt>{s().pickHours}</dt><dd>{lang.tr(catalog.pickup.hours)}</dd></div></dl>
 			</div>
 		</div>
+		<p class="pd-hold"><b>{s().holdTitle}</b> {s().holdNote.replace('{d}', lang.days(catalog.pickup.holdDays))}</p>
 	</div>
 {/if}
 <ZoneMap bind:open={mapOpen} selected={area} onpick={(id) => (area = id)} />

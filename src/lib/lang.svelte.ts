@@ -10,6 +10,8 @@ class LangState {
 	tr = (o: Text) => o[this.code];
 	// Count of pieces with correct plural: Arabic has singular, dual, 3-10 and 11+ forms
 	pieces = (n: number) => this.code === 'ar' ? (n === 1 ? 'قطعة واحدة' : n === 2 ? 'قطعتان' : n <= 10 ? `${n} قطع` : `${n} قطعة`) : `${n} ${n === 1 ? 'piece' : 'pieces'}`;
+	// Count of days with correct plural (Arabic: يوم واحد / يومان / 3-10 أيام / 11+ يومًا)
+	days = (n: number) => this.code === 'ar' ? (n === 1 ? 'يوم واحد' : n === 2 ? 'يومان' : n <= 10 ? `${n} أيام` : `${n} يومًا`) : `${n} ${n === 1 ? 'day' : 'days'}`;
 	other = (o: Text) => o[this.code === 'en' ? 'ar' : 'en'];
 	pad = (n: number) => (this.code === 'ar' ? n.toLocaleString('ar-EG', { minimumIntegerDigits: 2, useGrouping: false }) : String(n).padStart(2, '0'));
 }

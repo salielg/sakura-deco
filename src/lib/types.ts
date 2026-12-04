@@ -8,7 +8,7 @@ export interface Catalog {
 	siteUrl: string; currency: string; turnstileSiteKey: string;
 	shop: { whatsapp: string; showWhatsapp: boolean; instagram: string; address: Text };
 	delivery: { fee: number; freeFrom: number; zones: Zone[]; areas: Area[] };
-	pickup: { mapsUrl: string; image: string; hours: Text };
+	pickup: { holdDays: number; mapsUrl: string; image: string; hours: Text };
 	categories: ({ id: string } & Text)[]; products: Product[];
 	hero: { youtube: string; video: string };
 }

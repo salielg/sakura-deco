@@ -63,6 +63,7 @@ collections:
           - { label: Instagram link, name: instagram, widget: string, required: false }
           - { label: Hero background - YouTube video id (the part after v=), name: heroYoutube, widget: string, required: false }
           - { label: Hero background - own video file path (for example /video/blossom.mp4; overrides YouTube), name: heroVideo, widget: string, required: false }
+          - { label: Pickup - days to collect an order after the confirmation call (then it is cancelled), name: pickup.holdDays, widget: number, default: 3, min: 1, required: false }
           - label: Shop address
             name: address
             widget: object

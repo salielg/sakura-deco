@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { lang } from '#lib/lang.svelte';
-	import { money } from '#lib/catalog';
+	import { money, catalog } from '#lib/catalog';
 	import { s } from '#lib/shopText';
 	import PetalBurst from './PetalBurst.svelte';
 	export type DoneLine = { img: string; name: string; detail: string; price: number };
@@ -24,6 +24,7 @@
 		<div><span>{method === 'pickup' ? lang.t.deliveryShop : s().zoneFee}</span><b>{fee === 0 ? s().free : money(fee)}</b></div>
 		<div class="od-total"><span>{lang.t.total}</span><strong>{money(total)}</strong></div>
 	</div>
+	{#if method === 'pickup'}<p class="od-hold"><b>{s().holdTitle}</b> {s().holdNote.replace('{d}', lang.days(catalog.pickup.holdDays))}</p>{/if}
 	<p class="od-cash">{lang.t.cash}</p>
 	<a class="btn-solid od-btn" href="/shop">{s().keepShopping} <b>→</b></a>
 </div>
