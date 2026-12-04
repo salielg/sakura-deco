@@ -4,42 +4,52 @@
 	import { reveal, magnetic, tilt } from '#lib/actions';
 	import { s } from '#lib/shopText';
 	import ShopCard from '#lib/components/ShopCard.svelte';
-	import Branch from '#lib/components/Branch.svelte';
 	const all = catalog.products;
+	const pick = (id: string, i: number) => all.find((p) => p.id === id) ?? all[i % all.length];
+	const A = pick('hamsa-incense', 0), B = pick('heart-photo-holder', 1), C = pick('ornament-candle', 2), D = pick('lotus-set', 3);
 	const featured = all.slice(0, 4);
-	const [a, b] = all;
+	const cats = $derived(catalog.categories.map((c) => ({ ...c, items: all.filter((p) => p.category === c.id) })).filter((c) => c.items.length));
+	const wa = `https://wa.me/${catalog.shop.whatsapp.replace(/\D/g, '')}`;
+	const trust = $derived([['✿', s().t1, s().t1d], ['◐', s().t2, s().t2d], ['⌂', s().t3, s().t3d], ['✦', s().t4, s().t4d]]);
+	const how = $derived([[s().h1t, s().h1d], [s().h2t, s().h2d], [s().h3t, s().h3d]]);
 </script>
 
-<svelte:head><title>{lang.t.stillLife}</title></svelte:head>
+<svelte:head><title>Sakura Déco · {lang.t.stillLife}</title></svelte:head>
 
-<main>
-	<section class="hero">
-		<div class="hero-index"><span>{lang.pad(1)} / {lang.pad(all.length)}</span><span>{lang.t.idxR}</span></div>
-		<div class="hero-copy">
-			<p class="eyebrow reveal" use:reveal>{lang.t.heroEyebrow}</p>
-			<h1 class="reveal" use:reveal><span>{lang.t.heroLine1}</span><br /><em>{lang.t.heroLine2}</em><span class="hero-period">.</span></h1>
-			<p class="hero-deck reveal" use:reveal>{lang.t.heroDeck}</p>
-			<a class="round-link reveal" use:reveal use:magnetic href="#collection"><span>{lang.t.discover}</span><b aria-hidden="true">↓</b></a>
+<main class="home">
+	<section class="h-hero">
+		<span class="blob b1"></span><span class="blob b2"></span>
+		<div class="h-copy">
+			<p class="eyebrow rv" use:reveal>{lang.t.madeIn}</p>
+			<h1 class="rv" use:reveal style="--d:.1s">{@html s().h1}</h1>
+			<p class="deck rv" use:reveal style="--d:.2s">{s().deck}</p>
+			<div class="h-cta rv" use:reveal style="--d:.3s">
+				<a class="btn-solid" href="/shop" use:magnetic>{s().shopNow} <b>→</b></a>
+				<a class="btn-line" href={wa} target="_blank" rel="noopener">{s().ask}</a>
+			</div>
 		</div>
-		<div class="hero-art" use:tilt={{ amount: 2 }} aria-label={a ? lang.tr(a.name) : ''}>
-			{#if a}<a class="hero-arch" href="/product/{a.id}" tabindex="-1"><img src={a.images[0]} alt={lang.tr(a.name)} fetchpriority="high" /></a>{/if}
-			{#if b}<a class="hero-mini" href="/product/{b.id}" tabindex="-1"><img src={b.images[0]} alt={lang.tr(b.name)} /></a>{/if}
-			<svg class="hero-badge" viewBox="0 0 200 200" aria-hidden="true">
-				<circle cx="100" cy="100" r="98" fill="var(--paper)" opacity=".94" /><defs><path id="ring" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" /></defs>
-				<text><textPath href="#ring" textLength={lang.code === 'ar' ? undefined : 484} lengthAdjust="spacing">{lang.t.badge}</textPath></text>
-				<text x="100" y="116" text-anchor="middle" class="glyph">✿</text>
-			</svg>
+		<div class="h-art" use:tilt={{ amount: 2 }}>
+			<a class="art-main" href="/product/{A.id}"><img src={A.images[0]} alt={lang.tr(A.name)} fetchpriority="high" /></a>
+			<a class="art-top" href="/product/{C.id}"><img src={C.images[0]} alt={lang.tr(C.name)} /></a>
+			<a class="art-low" href="/product/{B.id}"><img src={B.images[0]} alt={lang.tr(B.name)} /></a>
+			<div class="sticker"><i></i><span>{s().badge}</span></div>
 		</div>
-		<div class="hero-vertical">{lang.t.vertical}</div>
-		<div class="hero-foot"><span>{lang.t.footL}</span><span>{lang.t.footR} <b>↘</b></span></div>
 	</section>
 
-	<section class="intro" id="story">
-		<div class="section-marker"><span>{lang.t.mk2a}</span><span>{lang.t.mk2b}</span></div>
-		<div class="intro-layout">
-			<p class="intro-aside">{@html lang.t.introAside}</p>
-			<h2 class="reveal" use:reveal><span>{lang.t.intro1}</span><br /><em>{lang.t.intro2}</em></h2>
-			<div class="intro-note"><span class="tiny-flower">✳</span><p>{lang.t.introBody}</p><a class="text-link" href="/contact"><span>{lang.t.meetMaker}</span> <b>↗</b></a></div>
+	<section class="trust">
+		{#each trust as [g, t, d]}<div><span class="ic">{g}</span><b>{t}</b><small>{d}</small></div>{/each}
+	</section>
+
+	<section class="cats">
+		<div class="sec-head rv" use:reveal><p class="eyebrow">{s().catKick}</p><h2>{@html s().catTitle}</h2></div>
+		<div class="cat-grid">
+			{#each cats as c, i (c.id)}
+				<a class="cat rv" use:reveal style="--d:{i * 0.08}s" data-tone={i % 4} href="/shop?cat={c.id}">
+					<img src={c.items[0].images[0]} alt="" loading="lazy" />
+					<span class="cat-label"><b>{lang.tr(c)}</b><small>{c.items.length} {s().items}</small></span>
+					<span class="cat-go">→</span>
+				</a>
+			{/each}
 		</div>
 	</section>
 
@@ -52,23 +62,26 @@
 		<a class="see-all big" href="/shop" use:magnetic>{s().seeAll} <b>→</b></a>
 	</section>
 
-	<section class="ritual">
-		<div class="section-marker"><span>{lang.t.mk4a}</span><span>{lang.t.mk4b}</span></div>
-		<div class="ritual-layout">
-			<h2>{@html lang.t.ritualTitle}</h2>
-			<p class="ritual-lede">{lang.t.ritualLede}</p>
-			<div class="ritual-steps">
-				<article><span>01</span><h3>{lang.t.stepOne}</h3><p>{lang.t.stepOneBody}</p></article>
-				<article><span>02</span><h3>{lang.t.stepTwo}</h3><p>{lang.t.stepTwoBody}</p></article>
-				<article><span>03</span><h3>{lang.t.stepThree}</h3><p>{lang.t.stepThreeBody}</p></article>
-			</div>
+	<section class="story" id="story">
+		<div class="story-art rv" use:reveal><img src={D.images[0]} alt="" loading="lazy" /></div>
+		<div class="story-copy">
+			<p class="eyebrow rv" use:reveal>{s().storyKick}</p>
+			<h2 class="rv" use:reveal style="--d:.1s">{@html s().storyTitle}</h2>
+			<p class="rv" use:reveal style="--d:.2s">{s().storyBody}</p>
+			<ul class="stats rv" use:reveal style="--d:.3s"><li>{s().st1}</li><li>{s().st2}</li><li>{s().st3}</li></ul>
+			<a class="see-all" href="/contact">{s().meet} <b>→</b></a>
 		</div>
-		<Branch />
 	</section>
 
-	<section class="closing-note">
-		<span class="closing-kicker">{lang.code === 'ar' ? 'ببطء، وبعناية' : 'SLOWLY, WITH CARE'}</span>
-		<p>{@html lang.t.closingLine}</p>
-		<a href="#collection" class="closing-arrow" use:magnetic aria-label="Browse collection">↘</a>
+	<section class="how">
+		<div class="sec-head rv" use:reveal><p class="eyebrow">{s().howKick}</p><h2>{@html s().howTitle}</h2></div>
+		<div class="how-grid">
+			{#each how as [t, d], i}<article class="rv" use:reveal style="--d:{i * 0.12}s" data-tone={i}><span>{lang.pad(i + 1)}</span><h3>{t}</h3><p>{d}</p></article>{/each}
+		</div>
+	</section>
+
+	<section class="end">
+		<h2 class="rv" use:reveal>{@html s().endTitle}</h2>
+		<a class="btn-solid light" href="/shop" use:magnetic>{s().endBtn} <b>→</b></a>
 	</section>
 </main>

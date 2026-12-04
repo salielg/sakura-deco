@@ -1,9 +1,10 @@
 <script lang="ts">
 	import { lang } from '#lib/lang.svelte';
 	import { catalog } from '#lib/catalog';
+	import { page } from '$app/state';
 	import { s } from '#lib/shopText';
 	import ShopCard from '#lib/components/ShopCard.svelte';
-	let filter = $state('all'), sort = $state('new');
+	let filter = $state(page.url.searchParams.get('cat') ?? 'all'), sort = $state('new');
 	const price = (p: (typeof catalog.products)[0]) => Math.min(...p.packs.map((k) => k.price));
 	const list = $derived(
 		catalog.products

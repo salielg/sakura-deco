@@ -14,7 +14,6 @@
 		<div class="pcard-art">
 			<img class="a" src={product.images[0]} alt="" loading="lazy" style:view-transition-name="p-{product.id}" />
 			{#if second}<img class="b" src={second} alt="" loading="lazy" />{/if}
-			{#if product.packs.some((k) => k.qty > 1)}<span class="pcard-tag">{lang.code === 'ar' ? 'أطقم' : 'Sets'}</span>{/if}
 			<span class="pcard-cta">{s().order} <b>→</b></span>
 		</div>
 		<div class="pcard-body">
