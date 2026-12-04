@@ -6,6 +6,7 @@
 	import { s } from '#lib/shopText';
 	import { frame } from '#lib/scroll';
 	import { cart } from '#lib/cart.svelte';
+	import Logo from '#lib/components/Logo.svelte';
 
 	let scrolled = $state(false), open = $state(false), hidden = $state(false), last = 0;
 	let linksEl: HTMLElement | undefined = $state();
@@ -49,7 +50,7 @@
 
 <header class="nv" class:scrolled class:hidden>
 	<div class="nv-pill">
-		<a class="nv-logo" href="/" aria-label="Sakura Déco"><img src="/logo.webp" alt="" width="46" height="46" /><span>Sakura Déco</span></a>
+		<a class="nv-logo" href="/" aria-label="Sakura Déco"><Logo size={46} id="n" /><span>Sakura <em>Déco</em></span></a>
 
 		<nav class="nv-links" aria-label="Main" bind:this={linksEl} onmouseleave={() => (hoverIdx = -1)}>
 			<i class="nv-ind" class:on={ind.on} style="left:{ind.x}px;width:{ind.w}px" aria-hidden="true"></i>
@@ -77,7 +78,7 @@
 <div class="nv-scrim" class:open onclick={() => (open = false)} aria-hidden="true"></div>
 <aside id="nv-drawer" class="nv-drawer" class:open aria-hidden={!open} inert={!open}>
 	<div class="nv-d-top">
-		<img src="/logo.webp" alt="Sakura Déco" width="52" height="52" />
+		<Logo size={52} id="d" drift={false} />
 		<button class="nv-close" type="button" aria-label={lang.t.menuClose} onclick={() => (open = false)}>✕</button>
 	</div>
 	<nav class="nv-d-links" aria-label="Mobile">
