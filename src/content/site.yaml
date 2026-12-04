@@ -14,8 +14,8 @@ pickup:
     en: Monday to Saturday, 10:00 to 19:00
     ar: من الإثنين إلى السبت، 10:00 إلى 19:00
 comingSoon:
-  enabled: false
-  launchDate: ''
+  enabled: true
+  launchDate: 2026-12-05T00:11:00
   title:
     en: Something handmade is blooming.
     ar: شيءٌ مصنوع يدويًا يزهر قريبًا.
