@@ -4,10 +4,10 @@ images:
 - /img/ring-dish.webp
 name:
   en: Heart ring dish
-  ar: طبق خواتم القلب
+  ar: طبق خواتم بنقش القلوب
 desc:
   en: Glossy dish with slots for rings, painted with tiny red hearts.
-  ar: طبق لامع بفتحات للخواتم ومزيّن بقلوب حمراء صغيرة.
+  ar: طبق لامع بفتحات للخواتم، مزيّن بقلوب حمراء صغيرة.
 colors:
 - en: White
   ar: أبيض
@@ -17,5 +17,5 @@ packs:
   qty: 1
   label:
     en: Single
-    ar: قطعة
+    ar: قطعة واحدة
   price: 55

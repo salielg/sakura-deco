@@ -5,7 +5,7 @@
   --ink: #332e27; --ink-soft: #676057; --line: #cfc5b4;
   --rose: #b66d68; --rose-deep: #8c4c4c; --rose-pale: #dec0b5;
   --moss: #747866; --gold: #aa9364; --chalk: #d7d1c4; --white: #fbf8f2;
-  --font-display: "Instrument Serif", Georgia, serif; --font-body: "DM Sans", sans-serif; --font-arabic: "Amiri", serif;
+  --font-display: "Instrument Serif", Georgia, serif; --font-body: "DM Sans", sans-serif; --font-arabic: "Tajawal", "DM Sans", sans-serif;
   --space-1: .45rem; --space-2: .8rem; --space-3: 1.2rem; --space-4: 1.8rem; --space-5: 2.7rem; --space-6: 4rem; --space-7: 6.5rem; --space-8: 10rem;
   --ease-out: cubic-bezier(.22,.72,.23,1); --ease-soft: cubic-bezier(.67,0,.23,1); --ease-spring: cubic-bezier(.2,.8,.2,1.15);
   --page-gutter: clamp(1.15rem, 5vw, 5.5rem); --header-h: 86px; --shadow-soft: 0 20px 55px #57493712;

@@ -72,6 +72,7 @@ html.nav-hidden .shop-bar{top:8px}.shop-bar{transition:top .45s cubic-bezier(.2,
 .words.is-visible .w>span{transform:none}
 .home h2 em,.home h1 em,.featured h2 em,.shop-head h1 em{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 10' preserveAspectRatio='none'%3E%3Cpath d='M1 6c10-5 20 4 30-1s20 4 30-1 20 4 30-1 20 3 28-1' fill='none' stroke='%23f2b27a' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") 0 100%/0 .16em no-repeat;transition:background-size 1.2s cubic-bezier(.2,.8,.2,1) .5s;padding-block-end:.08em}
 .words.is-visible em,.featured h2 em,.shop-head h1 em{background-size:100% .16em}
+.home h2 em,.home h1 em,.featured h2 em,.shop-head h1 em{-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .words em .w>span{color:var(--clay)}
 html[dir=rtl] .words .w>span{transform:translateY(112%) rotate(-4deg)}
 
@@ -116,3 +117,32 @@ html[dir=rtl] .foot-col a:hover{transform:translateX(-6px)}
 @media(max-width:800px){.foot-main{grid-template-columns:1fr 1fr}.foot-brand{grid-column:1/-1}.story,.end,.foot{border-radius:28px 28px 0 0;margin-top:-28px}}
 @media(prefers-reduced-motion:reduce){main{animation:none}.words .w>span{transform:none;transition:none}.btn-solid::before{display:none}}
 .end .words em .w>span{color:#fde3cf}.end h2 em{color:#fde3cf}
+
+
+/* Arabic typography (phase 2): Noto Naskh Arabic for headings, Tajawal for UI and body.
+   Swapping the font tokens under rtl makes every component pick them up. */
+html[dir=rtl]{--font-display:"Noto Naskh Arabic","Instrument Serif",serif;--font-body:"Tajawal","DM Sans",sans-serif;--font-arabic:"Tajawal","DM Sans",sans-serif}
+html[dir=rtl] body{font-family:var(--font-body);font-size:17px;line-height:1.75}
+/* Arabic letters must join: no tracking, no caps, anywhere */
+html[dir=rtl] body *{letter-spacing:0!important;text-transform:none!important}
+/* Headings: Naskh needs room for its ascenders and dots */
+html[dir=rtl] :is(h1,h2,h3,.pd-price,.pd-total strong,.pd-done h3,.cat-label b,.how-grid h3){font-weight:600;line-height:1.35!important}
+html[dir=rtl] :is(.h-hero h1,.shop-head h1,.featured h2,.pd-info h1,.contact-intro h1){font-size:clamp(2.4rem,5.4vw,4.6rem)}
+html[dir=rtl] :is(.home h2,.pd-related h2){font-size:clamp(2.1rem,4.4vw,3.8rem)}
+html[dir=rtl] .pcard-body h3{font-size:clamp(1.25rem,1.7vw,1.5rem)}
+html[dir=rtl] .how-grid h3{font-size:1.6rem}
+html[dir=rtl] .words .w{padding-block:.08em .14em}
+html[dir=rtl] h1 em,html[dir=rtl] h2 em{font-style:normal}
+/* Small caps-style labels read too small in Arabic: lift them */
+html[dir=rtl] :is(.eyebrow,.pcard-cat,.pd-cat,.pd-label,.sort,.pd-crumb,.pd-form label>span,.pd-qty>span,.contact-form label span,.pd-total){font-size:14px;font-weight:500}
+html[dir=rtl] :is(.btn-solid,.btn-line,.see-all,.chips button,.pd-method label,.nv-cta,.nv-links a){font-size:15px;font-weight:700}
+html[dir=rtl] :is(.deck,.pd-info p,.storyBody,.how-grid p,.trust small,.cat-label small){font-size:1.05em;line-height:1.85}
+html[dir=rtl] .foot-bottom{font-size:13px}
+html[dir=rtl] .foot-col h4{font-size:14px}
+html[dir=rtl] .foot-col a{font-size:16px}
+.nv-lang button.ar{font-family:"Noto Naskh Arabic",serif;font-weight:700}
+html[dir=rtl] .nv-d-links a{font-family:var(--font-display);font-weight:600}
+html[dir=rtl] :is(.section-marker,.contact-bottom){font-size:13px}
+html[dir=rtl] .contact-aside{font-size:14px;line-height:1.6}
+html[dir=rtl] .submit-button span{font-size:16px;font-weight:700}
+@media (max-width:520px){html[dir=rtl] .pd-method label{font-size:14px;white-space:nowrap;padding-inline:.4rem}}

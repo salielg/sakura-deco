@@ -8,6 +8,8 @@ class LangState {
 	toggle() { this.set(this.code === 'en' ? 'ar' : 'en'); }
 	load() { try { const s = localStorage.getItem('sakura-language'); if (s === 'ar' || s === 'en') this.code = s; } catch {} }
 	tr = (o: Text) => o[this.code];
+	// Count of pieces with correct plural: Arabic has singular, dual, 3-10 and 11+ forms
+	pieces = (n: number) => this.code === 'ar' ? (n === 1 ? 'قطعة واحدة' : n === 2 ? 'قطعتان' : n <= 10 ? `${n} قطع` : `${n} قطعة`) : `${n} ${n === 1 ? 'piece' : 'pieces'}`;
 	other = (o: Text) => o[this.code === 'en' ? 'ar' : 'en'];
 	pad = (n: number) => (this.code === 'ar' ? n.toLocaleString('ar-EG', { minimumIntegerDigits: 2, useGrouping: false }) : String(n).padStart(2, '0'));
 }

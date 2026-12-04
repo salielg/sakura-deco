@@ -18,7 +18,7 @@
 
 <main class="shop">
 	<header class="shop-head">
-		<p class="eyebrow">{s().shop} · {catalog.products.length} {s().pieces}</p>
+		<p class="eyebrow">{s().shop} · {lang.pieces(catalog.products.length)}</p>
 		<h1>{@html s().shopTitle}</h1>
 		<p>{s().shopSub}</p>
 	</header>

@@ -7,17 +7,17 @@ showWhatsapp: false
 instagram: ''
 address:
   en: Sakura Déco tailor shop, [ADDRESS PLACEHOLDER]
-  ar: محل الخياطة ساكورا ديكو، [العنوان]
+  ar: محل ساكورا ديكو للخياطة، [العنوان]
 categories:
 - id: incense
   en: Incense holders
   ar: حوامل البخور
 - id: candles
   en: Candle jars
-  ar: شموع
+  ar: الشموع
 - id: bowls
   en: Bowls & dishes
-  ar: أوانٍ وأطباق
+  ar: الأوعية والأطباق
 - id: holders
   en: Photo holders
   ar: حوامل الصور

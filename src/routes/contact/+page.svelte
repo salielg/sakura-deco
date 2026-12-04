@@ -40,5 +40,5 @@
 			<p class="form-error" role="alert" hidden={status !== 'err'}>{lang.t.err}</p>
 		</form>
 	</div>
-	<div class="contact-bottom"><span>{lang.t.contactAsideEnd}</span><span>✳</span><a href="/#collection">{lang.t.contactBrowse}</a></div>
+	<div class="contact-bottom"><span>{lang.t.contactAsideEnd}</span><span>✳</span><a href="/shop">{lang.t.contactBrowse}</a></div>
 </main>

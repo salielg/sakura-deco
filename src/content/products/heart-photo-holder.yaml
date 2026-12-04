@@ -4,7 +4,7 @@ images:
 - /img/hearts.webp
 name:
   en: Heart photo holder
-  ar: حامل صور القلب
+  ar: حامل صور على شكل قلب
 desc:
   en: A small heart with a slot for a polaroid or a card.
   ar: قلب صغير بفتحة لصورة بولارويد أو بطاقة.
@@ -20,7 +20,7 @@ packs:
   qty: 1
   label:
     en: Single
-    ar: قطعة
+    ar: قطعة واحدة
   price: 35
 - id: pair
   qty: 2

@@ -46,7 +46,7 @@
 			{#each cats as c, i (c.id)}
 				<a class="cat rv" use:reveal style="--d:{i * 0.08}s" data-tone={i % 4} href="/shop?cat={c.id}">
 					<img src={c.items[0].images[0]} alt="" loading="lazy" />
-					<span class="cat-label"><b>{lang.tr(c)}</b><small>{c.items.length} {s().items}</small></span>
+					<span class="cat-label"><b>{lang.tr(c)}</b><small>{lang.pieces(c.items.length)}</small></span>
 					<span class="cat-go">→</span>
 				</a>
 			{/each}
