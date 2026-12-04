@@ -3,6 +3,7 @@
 	import '../extra.css';
 	import '../shop.css';
 	import '../home.css';
+	import '../life.css';
 	import { onMount } from 'svelte';
 	import { afterNavigate } from '$app/navigation';
 	import { lang } from '#lib/lang.svelte';

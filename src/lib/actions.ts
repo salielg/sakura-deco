@@ -40,3 +40,26 @@ export function magnetic(node: HTMLElement) {
 	node.addEventListener('pointermove', move); node.addEventListener('pointerleave', leave);
 	return { destroy() { node.removeEventListener('pointermove', move); node.removeEventListener('pointerleave', leave); } };
 }
+
+/** Splits text into words that rise in one by one when the node scrolls into view. */
+export function words(node: HTMLElement) {
+	if (!node.querySelector('.w')) {
+		let i = 0;
+		const walk = (n: Node) => {
+			[...n.childNodes].forEach((c) => {
+				if (c.nodeType === 3 && c.textContent?.trim()) {
+					const f = document.createDocumentFragment();
+					c.textContent.split(/(\s+)/).forEach((tok) => {
+						if (!tok.trim()) { f.append(tok); return; }
+						const w = document.createElement('span'); w.className = 'w';
+						const in_ = document.createElement('span'); in_.textContent = tok; in_.style.setProperty('--i', String(i++));
+						w.append(in_); f.append(w);
+					});
+					c.replaceWith(f);
+				} else if (c.nodeType === 1 && (c as Element).tagName !== 'BR') walk(c);
+			});
+		};
+		walk(node);
+	}
+	return reveal(node);
+}
