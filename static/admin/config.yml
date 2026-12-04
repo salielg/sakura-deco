@@ -64,6 +64,21 @@ collections:
           - { label: Hero background - YouTube video id (the part after v=), name: heroYoutube, widget: string, required: false }
           - { label: Hero background - own video file path (for example /video/blossom.mp4; overrides YouTube), name: heroVideo, widget: string, required: false }
           - { label: Pickup - days to collect an order after the confirmation call (then it is cancelled), name: pickup.holdDays, widget: number, default: 3, min: 1, required: false }
+          - label: Coming soon page
+            name: comingSoon
+            widget: object
+            summary: "{{enabled}}"
+            fields:
+              - { label: "Show the coming soon page instead of the shop (turn off to open the shop)", name: enabled, widget: boolean, default: false, required: false }
+              - { label: "Opening date and time, optional (adds a countdown, Morocco time)", name: launchDate, widget: datetime, required: false, picker_utc: false }
+              - label: Title
+                name: title
+                widget: object
+                fields: [{ label: English, name: en, widget: string }, { label: Arabic, name: ar, widget: string }]
+              - label: Message
+                name: message
+                widget: object
+                fields: [{ label: English, name: en, widget: text }, { label: Arabic, name: ar, widget: text }]
           - label: Shop address
             name: address
             widget: object

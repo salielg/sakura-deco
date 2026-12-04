@@ -1,0 +1,12 @@
+# The maintenance page: a tiny separate Worker, served at maintenance.sakuradeco.shop.
+# Deploy it once from this folder:  npx wrangler deploy
+# (the custom domain below is created for you, the domain must be on this Cloudflare account)
+name = "sakura-deco-maintenance"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+routes = [{ pattern = "maintenance.sakuradeco.shop", custom_domain = true }]
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = true

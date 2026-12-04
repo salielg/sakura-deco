@@ -10,6 +10,17 @@ instagram: 'https://www.instagram.com/sakuradeco_1'
 address:
   en: Tailor shop Sidi Moussa, Salé
   ar: محل الخياطة سيدي موسى، سلا
+# Coming soon: while `enabled` is true, every page of the shop shows a teaser instead (the owner can still look around with /?preview).
+# Toggle it in /admin. Saving rebuilds the site, so it takes a minute or two to switch. `launchDate` is optional and adds a countdown (Morocco time).
+comingSoon:
+  enabled: false
+  launchDate: ''
+  title:
+    en: Something handmade is blooming.
+    ar: شيءٌ مصنوع يدويًا يزهر قريبًا.
+  message:
+    en: Sakura Déco is getting ready to open. Hand-cast decor from Morocco, made in small batches. Come back soon.
+    ar: يستعد ساكورا ديكو للافتتاح. ديكور مصبوب يدويًا من المغرب، يُصنع بكميات صغيرة. عودوا إلينا قريبًا.
 categories:
 - id: candles
   en: Candles & incense

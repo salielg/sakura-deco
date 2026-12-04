@@ -17,17 +17,28 @@
 	import Petals from '#lib/components/Petals.svelte';
 	import Header from '#lib/components/Header.svelte';
 	import Footer from '#lib/components/Footer.svelte';
+	import ComingSoon from '#lib/components/ComingSoon.svelte';
+	import { catalog } from '#lib/catalog';
 	let { children } = $props();
 	const titles: Record<string, string> = { '/shop': 'Shop · Sakura Déco', '/contact': 'Contact · Sakura Déco', '/cart': 'Cart · Sakura Déco' };
 	const pageTitle = $derived(titles[page.url.pathname] ?? 'Sakura Déco · Small objects, shaped slowly');
-	let progress: HTMLElement;
+	let progress = $state<HTMLElement>();
+	// Coming soon: the teaser replaces the whole site. The owner can look around with /?preview (remembered in this browser); /?preview=off turns it back.
+	let preview = $state(false);
+	const teaser = $derived(catalog.comingSoon.enabled && !preview);
 	onMount(() => {
+		try {
+			const q = new URLSearchParams(location.search).get('preview');
+			if (q === 'off') localStorage.removeItem('sakura-preview');
+			else if (q !== null) localStorage.setItem('sakura-preview', '1');
+			preview = localStorage.getItem('sakura-preview') === '1';
+		} catch {}
 		lang.load();
 		cart.load();
 		document.documentElement.classList.add('app-ready');
 		dispatchEvent(new Event('app-ready'));
 		const stop = startScroll();
-		const bar = (y: number) => { const max = document.documentElement.scrollHeight - innerHeight; progress.style.width = `${max > 0 ? (y / max) * 100 : 0}%`; };
+		const bar = (y: number) => { if (!progress) return; const max = document.documentElement.scrollHeight - innerHeight; progress.style.width = `${max > 0 ? (y / max) * 100 : 0}%`; };
 		frame.add(bar);
 		return () => { stop(); frame.delete(bar); };
 	});
@@ -35,6 +46,10 @@
 	afterNavigate((n) => { if (n.type !== 'popstate') scrollTo({ top: 0, behavior: 'instant' }); });
 </script>
 
+{#if teaser}
+	<Petals />
+	<ComingSoon />
+{:else}
 {#if page.route.id !== '/product/[id]'}
 	<Seo title={pageTitle} description={textEn.metaDesc} path={page.url.pathname} alt="Sakura Déco: handmade plaster and concrete decor from Morocco" />
 {/if}
@@ -44,3 +59,4 @@
 <Header />
 {@render children()}
 <Footer />
+{/if}

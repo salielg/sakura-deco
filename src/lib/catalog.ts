@@ -17,6 +17,12 @@ export const catalog: Catalog = {
 	delivery: { fee: Number(site.delivery?.fee ?? 29), freeFrom: Number(site.delivery?.freeFrom ?? 200), zones: site.delivery?.zones ?? [], areas: site.delivery?.areas ?? [] },
 	pickup: { holdDays: Math.max(1, Number(site.pickup?.holdDays ?? 3)), mapsUrl: String(site.pickup?.mapsUrl || ''), image: String(site.pickup?.image || ''), hours: site.pickup?.hours ?? { en: '', ar: '' } },
 	categories: site.categories, products,
+	comingSoon: {
+		enabled: site.comingSoon?.enabled === true,
+		launchDate: String(site.comingSoon?.launchDate || ''),
+		title: site.comingSoon?.title ?? { en: 'Opening soon', ar: 'نفتح قريبًا' },
+		message: site.comingSoon?.message ?? { en: 'Come back soon.', ar: 'عودوا إلينا قريبًا.' }
+	},
 	hero: { youtube: String(site.heroYoutube || ''), video: String(site.heroVideo || '') }
 };
 // Where the address and the Maps buttons lead: the owner's link, or a Google Maps search of the English address when none is set.

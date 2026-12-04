@@ -10,5 +10,6 @@ export interface Catalog {
 	delivery: { fee: number; freeFrom: number; zones: Zone[]; areas: Area[] };
 	pickup: { holdDays: number; mapsUrl: string; image: string; hours: Text };
 	categories: ({ id: string } & Text)[]; products: Product[];
+	comingSoon: { enabled: boolean; launchDate: string; title: Text; message: Text };
 	hero: { youtube: string; video: string };
 }
