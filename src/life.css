@@ -168,3 +168,7 @@ html[dir=rtl] .submit-button span{font-size:16px;font-weight:700}
 html[dir=rtl] .foot-visit b,html[dir=rtl] .ft-fb label span{letter-spacing:0;text-transform:none;font-size:13px}
 html[dir=rtl] .ft-fbtn,html[dir=rtl] .ft-send,html[dir=rtl] .ft-cancel{font-size:14px}
 html[dir=rtl] .foot-visit{font-size:14px}
+
+/* v7: the written address is a link to the shop on Google Maps */
+.addr-link{color:inherit;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent);text-underline-offset:3px;transition:text-decoration-color .2s}
+.addr-link:hover,.addr-link:focus-visible{text-decoration-color:currentColor}

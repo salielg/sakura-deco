@@ -1,12 +1,12 @@
 <script lang="ts">
 	import { lang } from '#lib/lang.svelte';
-	import { catalog, OTHER_AREA } from '#lib/catalog';
+	import { catalog, OTHER_AREA, mapsHref } from '#lib/catalog';
 	import { s } from '#lib/shopText';
 	import ZoneMap from './ZoneMap.svelte';
 	// Delivery or pickup, neighborhood / other city, zone map and the pickup card. Used by the product page and the cart.
 	let { method = $bindable('delivery'), area = $bindable(''), city = $bindable('') }: { method?: 'delivery' | 'pickup'; area?: string; city?: string } = $props();
 	let mapOpen = $state(false);
-	const mapsUrl = $derived(catalog.pickup.mapsUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(catalog.shop.address.en)}`);
+	const mapsUrl = mapsHref;
 </script>
 
 <div class="pd-method" role="radiogroup" aria-label={lang.t.delivery}>
@@ -35,7 +35,7 @@
 			<img src={catalog.pickup.image} alt={s().pickAlt} loading="lazy" />
 			<div>
 				<h4>{s().pickTitle}</h4>
-				<dl><div><dt>{s().pickAddr}</dt><dd>{lang.tr(catalog.shop.address)}</dd></div><div><dt>{s().pickHours}</dt><dd>{lang.tr(catalog.pickup.hours)}</dd></div></dl>
+				<dl><div><dt>{s().pickAddr}</dt><dd><a class="addr-link" href={mapsUrl} target="_blank" rel="noopener">{lang.tr(catalog.shop.address)}</a></dd></div><div><dt>{s().pickHours}</dt><dd>{lang.tr(catalog.pickup.hours)}</dd></div></dl>
 			</div>
 		</div>
 		<p class="pd-hold"><b>{s().holdTitle}</b> {s().holdNote.replace('{d}', lang.days(catalog.pickup.holdDays))}</p>

@@ -19,6 +19,8 @@ export const catalog: Catalog = {
 	categories: site.categories, products,
 	hero: { youtube: String(site.heroYoutube || ''), video: String(site.heroVideo || '') }
 };
+// Where the address and the Maps buttons lead: the owner's link, or a Google Maps search of the English address when none is set.
+export const mapsHref = catalog.pickup.mapsUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(catalog.shop.address.en)}`;
 export const findProduct = (id: string) => catalog.products.find((p) => p.id === id);
 // LRI/PDI keep "45 MAD" in order inside right-to-left text
 export const money = (n: number) => `\u2066${n} ${catalog.currency}\u2069`;
