@@ -119,3 +119,27 @@ html[dir=rtl] .zm-area,html[dir=rtl] .zm-shop b{font-size:12.5px}
 html[dir=rtl] .pd-pickcard dt{letter-spacing:0;text-transform:none;font-size:13px}
 html[dir=rtl] .zm-head h3{font-family:var(--font-display);font-weight:600}
 .pd-qty>div{max-width:220px}
+
+/* v6 phase 1: living gallery. The page takes on the chosen color (registered property so it blends smoothly). */
+@property --hex{syntax:'<color>';inherits:true;initial-value:#e6dfd3}
+.pd{--hex:#e6dfd3;transition:--hex .8s ease;background:linear-gradient(180deg,color-mix(in srgb,var(--hex) 13%,#fbf0e8),var(--cream) 560px)}
+.pd-stage{position:relative;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+.pd-stage.lens-on{cursor:none}
+.pd-tilt{position:relative;transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.lens-on .pd-tilt{transition-duration:.12s}
+.pd-halo{position:absolute;inset:-5% -9% -2%;z-index:0;border-radius:999px 999px 48px 48px;background:radial-gradient(closest-side,color-mix(in srgb,var(--hex) 75%,#fff),transparent);opacity:.6;animation:pd-halo .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes pd-halo{from{opacity:0;scale:.82}}
+.pd-main{position:relative;z-index:1;box-shadow:0 34px 54px -34px color-mix(in srgb,var(--hex) 60%,#a4524e);transition:box-shadow .8s}
+.pd-main img{animation:pd-in .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes pd-in{from{opacity:0;translate:calc(var(--dir,1)*10%) 0;scale:1.06}}
+.pd-main::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(circle at var(--mx,50%) var(--my,30%),#ffffff47,transparent 42%)}
+.pd-stage:hover .pd-main::after{opacity:1}
+.pd-lens{position:absolute;left:0;top:0;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;overflow:hidden;pointer-events:none;z-index:3;opacity:0;scale:.55;translate:calc(var(--lx,0)*1px) calc(var(--ly,0)*1px);transition:opacity .25s,scale .3s cubic-bezier(.2,.8,.2,1);border:3px solid #fffaf2;box-shadow:0 18px 34px -12px #3a2a26b0;background:var(--blush)}
+.lens-on .pd-lens{opacity:1;scale:1}
+.pd-lens img{position:absolute;max-width:none;object-fit:cover;width:calc(var(--sw,1)*2.4px);height:calc(var(--sh,1)*2.4px);left:calc(75px - var(--lx,0)*2.4px);top:calc(75px - var(--ly,0)*2.4px)}
+.pd-swatches button[aria-pressed=true]{border-color:color-mix(in srgb,var(--hex) 55%,var(--clay-d))}
+.pd-dots{display:none;justify-content:center;gap:.35rem;margin-block-start:.6rem}
+.pd-dots button{width:8px;height:24px;padding:8px 0;border:0;border-radius:99px;background:#3a2a2633;background-clip:content-box;cursor:pointer;box-sizing:content-box;transition:width .35s cubic-bezier(.2,.8,.2,1),background-color .3s}
+.pd-dots button[aria-current=true]{width:28px;background-color:var(--clay)}
+@media(max-width:900px){.pd-thumbs{display:none}.pd-dots{display:flex}.pd-tilt{transform:none}}
+@media(prefers-reduced-motion:reduce){.pd-halo,.pd-main img{animation:none}.pd-tilt{transform:none}}

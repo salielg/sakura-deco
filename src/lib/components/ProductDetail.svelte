@@ -2,7 +2,7 @@
 	import { lang } from '#lib/lang.svelte';
 	import { catalog, money, deliveryFee, OTHER_AREA } from '#lib/catalog';
 	import { submit } from '#lib/api';
-	import { magnetic, reveal } from '#lib/actions';
+	import { gallery, magnetic, reveal } from '#lib/actions';
 	import { s } from '#lib/shopText';
 	import Turnstile from './Turnstile.svelte';
 	import ShopCard from './ShopCard.svelte';
@@ -30,13 +30,16 @@
 	const cat = $derived(catalog.categories.find((c) => c.id === p.category));
 	const catName = $derived(cat ? lang.tr(cat) : '');
 	const related = $derived(catalog.products.filter((x) => x.id !== p.id).slice(0, 4));
-	let active = $state(0);
+	let active = $state(0), slide = $state(1);
 	const wa = $derived(`https://wa.me/${catalog.shop.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(`${lang.tr(p.name)} · ${lang.tr(pack.label)} · ${lang.tr(p.colors[colorIdx])}`)}`);
 	const tiles = $derived([
 		{ src: p.images[0], style: '', label: '' },
 		{ src: p.images[1] ?? p.images[0], style: p.images[1] ? '' : 'transform:scale(1.85);transform-origin:70% 30%', label: lang.t.detail2 },
 		{ src: p.images[2] ?? p.images[0], style: p.images[2] ? '' : 'transform:scale(1.85);transform-origin:28% 76%', label: lang.t.detail3 }
 	]);
+	const show = (i: number, d: number) => { slide = d * (lang.code === 'ar' ? -1 : 1); active = i; };
+	const pick = (i: number) => show(i, i > active ? 1 : -1);
+	const go = (d: 1 | -1) => show((active + d + tiles.length) % tiles.length, d);
 	const step = (d: number) => (qty = Math.max(1, (Number(qty) || 1) + d));
 	async function onsubmit(e: SubmitEvent) {
 		e.preventDefault();
@@ -52,12 +55,19 @@
 
 <svelte:head><title>{lang.tr(p.name)} · Sakura Déco</title><meta name="description" content={lang.tr(p.desc)} /><meta property="og:title" content="{lang.tr(p.name)} · Sakura Déco" /></svelte:head>
 
-<main class="pd">
+<main class="pd" style:--hex={p.colors[colorIdx].hex ?? '#e6dfd3'}>
 	<nav class="pd-crumb"><a href="/shop">{lang.code === 'ar' ? '→' : '←'} {s().backShop}</a><span>{catName}</span></nav>
 	<div class="pd-grid">
 		<div class="pd-gallery">
-			<div class="pd-main"><img src={tiles[active].src} alt={lang.tr(p.name)} style={tiles[active].style} style:view-transition-name="p-{p.id}" fetchpriority="high" /></div>
-			<div class="pd-thumbs">{#each tiles as tile, i}<button type="button" aria-label="{lang.tr(p.name)} {i + 1}" aria-pressed={active === i} onclick={() => (active = i)}><img src={tile.src} alt="" style={tile.style} /></button>{/each}</div>
+			<div class="pd-stage" role="group" aria-label={lang.tr(p.name)} use:gallery={{ lens: !tiles[active].style, onswipe: go }}>
+				<div class="pd-tilt">
+					{#key colorIdx}<span class="pd-halo"></span>{/key}
+					<div class="pd-main" style:--dir={slide}>{#key active}<img src={tiles[active].src} alt={lang.tr(p.name)} style={tiles[active].style} style:view-transition-name="p-{p.id}" fetchpriority="high" />{/key}</div>
+				</div>
+				<div class="pd-lens" aria-hidden="true"><img src={tiles[active].src} alt="" /></div>
+			</div>
+			<div class="pd-thumbs">{#each tiles as tile, i}<button type="button" aria-label="{lang.tr(p.name)} {i + 1}" aria-pressed={active === i} onclick={() => pick(i)}><img src={tile.src} alt="" style={tile.style} /></button>{/each}</div>
+			<div class="pd-dots">{#each tiles as _, i}<button type="button" aria-label="{lang.tr(p.name)} {i + 1}" aria-current={active === i} onclick={() => pick(i)}></button>{/each}</div>
 		</div>
 		<section class="pd-info">
 			<span class="pd-cat">{catName}</span>
