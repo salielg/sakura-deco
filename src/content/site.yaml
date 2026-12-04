@@ -8,8 +8,8 @@ whatsapp: '+212600000000'
 showWhatsapp: false
 instagram: 'https://www.instagram.com/sakuradeco_1'
 address:
-  en: Sakura Déco tailor shop, [ADDRESS PLACEHOLDER]
-  ar: محل ساكورا ديكو للخياطة، [العنوان]
+  en: Tailor shop Sidi Moussa, Salé
+  ar: محل الخياطة سيدي موسى، سلا
 categories:
 - id: incense
   en: Incense holders
@@ -68,7 +68,7 @@ delivery:
 pickup:
   # How many days a customer has to collect a pickup order after our confirmation call. After that the order is cancelled. Change the number here only.
   holdDays: 3
-  mapsUrl: ''
+  mapsUrl: 'https://maps.app.goo.gl/8waSDBnxDEknsfFM8'
   image: /img/shop-placeholder.svg
   hours:
     en: Monday to Saturday, 10:00 to 19:00
