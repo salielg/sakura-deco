@@ -5,7 +5,7 @@ export interface Zone extends Text { id: string }
 export interface Area extends Text { id: string; zone: string }
 export interface Product { id: string; order: number; category: string; images: string[]; name: Text; desc: Text; colors: Color[]; packs: Pack[]; facts?: Text[] }
 export interface Catalog {
-	currency: string; turnstileSiteKey: string;
+	siteUrl: string; currency: string; turnstileSiteKey: string;
 	shop: { whatsapp: string; showWhatsapp: boolean; instagram: string; address: Text };
 	delivery: { fee: number; freeFrom: number; zones: Zone[]; areas: Area[] };
 	pickup: { mapsUrl: string; image: string; hours: Text };

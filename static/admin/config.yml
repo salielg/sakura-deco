@@ -56,6 +56,7 @@ collections:
         file: src/content/site.yaml
         fields:
           - { label: Currency, name: currency, widget: string }
+          - { label: Website address (no slash at the end), name: url, widget: string }
           - { label: Turnstile site key, name: turnstileSiteKey, widget: string }
           - { label: WhatsApp number, name: whatsapp, widget: string }
           - { label: Show WhatsApp buttons, name: showWhatsapp, widget: boolean, default: false, required: false }

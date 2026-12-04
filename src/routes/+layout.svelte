@@ -6,7 +6,9 @@
 	import '../life.css';
 	import '../product.css';
 	import '../cart.css';
-	import { s } from '#lib/shopText';
+	import { s, textEn } from '#lib/shopText';
+	import { page } from '$app/state';
+	import Seo from '#lib/components/Seo.svelte';
 	import { onMount } from 'svelte';
 	import { afterNavigate } from '$app/navigation';
 	import { lang } from '#lib/lang.svelte';
@@ -16,6 +18,8 @@
 	import Header from '#lib/components/Header.svelte';
 	import Footer from '#lib/components/Footer.svelte';
 	let { children } = $props();
+	const titles: Record<string, string> = { '/shop': 'Shop · Sakura Déco', '/contact': 'Contact · Sakura Déco', '/cart': 'Cart · Sakura Déco' };
+	const pageTitle = $derived(titles[page.url.pathname] ?? 'Sakura Déco · Small objects, shaped slowly');
 	let progress: HTMLElement;
 	onMount(() => {
 		lang.load();
@@ -31,7 +35,9 @@
 	afterNavigate((n) => { if (n.type !== 'popstate') scrollTo({ top: 0, behavior: 'instant' }); });
 </script>
 
-<svelte:head><meta name="description" content={s().metaDesc} /><meta property="og:type" content="website" /><meta property="og:site_name" content="Sakura Déco" /><meta property="og:description" content={s().metaDesc} /></svelte:head>
+{#if page.route.id !== '/product/[id]'}
+	<Seo title={pageTitle} description={textEn.metaDesc} path={page.url.pathname} alt="Sakura Déco: handmade plaster and concrete decor from Morocco" />
+{/if}
 <div id="top"></div>
 <div class="reading-progress" aria-hidden="true"><i bind:this={progress}></i></div>
 <Petals />

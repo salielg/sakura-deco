@@ -1,0 +1,28 @@
+{
+  "name": "Sakura Déco",
+  "short_name": "Sakura Déco",
+  "description": "Handmade cast plaster and concrete decor from Morocco.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#eee8dc",
+  "theme_color": "#eee8dc",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

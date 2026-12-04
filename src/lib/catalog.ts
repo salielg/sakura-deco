@@ -11,6 +11,7 @@ const products: Product[] = Object.entries(productFiles)
 	.sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
 
 export const catalog: Catalog = {
+	siteUrl: String(site.url || 'https://sakuradeco.shop').replace(/\/$/, ''),
 	currency: site.currency, turnstileSiteKey: site.turnstileSiteKey,
 	shop: { whatsapp: String(site.whatsapp), showWhatsapp: site.showWhatsapp === true, instagram: site.instagram || '', address: site.address },
 	delivery: { fee: Number(site.delivery?.fee ?? 29), freeFrom: Number(site.delivery?.freeFrom ?? 200), zones: site.delivery?.zones ?? [], areas: site.delivery?.areas ?? [] },

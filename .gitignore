@@ -2,3 +2,6 @@ node_modules
 .svelte-kit
 .dev.vars
 .wrangler
+# generated share cards (rebuilt by scripts/build-og.mjs before every build)
+static/og
+src/lib/og.generated.json

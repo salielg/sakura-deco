@@ -1,5 +1,7 @@
 # Shop settings. Editable at /admin
 currency: MAD
+# The public address of the shop. Share cards, canonical links and og:url are built from this, so it is the only place to change if the domain ever moves.
+url: https://sakuradeco.shop
 turnstileSiteKey: "0x4AAAAAAGfnXaRur4My-r0F"
 whatsapp: '+212600000000'
 # Show WhatsApp buttons (hero, footer, product page). Set to true to bring them back.

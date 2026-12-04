@@ -14,7 +14,7 @@
 	const how = $derived([[s().h1t, s().h1d], [s().h2t, s().h2d], [s().h3t, s().h3d]]);
 </script>
 
-<svelte:head><title>Sakura Déco · {lang.t.stillLife}</title></svelte:head>
+<svelte:head><title>{lang.t.stillLife}</title></svelte:head>
 
 <main class="home">
 	<section class="h-hero">

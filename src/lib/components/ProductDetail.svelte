@@ -93,7 +93,7 @@
 	}
 </script>
 
-<svelte:head><title>{lang.tr(p.name)} · Sakura Déco</title><meta name="description" content={lang.tr(p.desc)} /><meta property="og:title" content="{lang.tr(p.name)} · Sakura Déco" /></svelte:head>
+<svelte:head><title>{lang.tr(p.name)} · Sakura Déco</title></svelte:head>
 
 <main class="pd" style:--hex={p.colors[colorIdx].hex ?? '#e6dfd3'}>
 	<nav class="pd-crumb"><a href="/shop">{lang.code === 'ar' ? '→' : '←'} {s().backShop}</a><span>{catName}</span></nav>
