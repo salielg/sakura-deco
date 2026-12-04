@@ -4,6 +4,7 @@
 	import { page } from '$app/state';
 	import { s } from '#lib/shopText';
 	import ShopCard from '#lib/components/ShopCard.svelte';
+	import Select from '#lib/components/Select.svelte';
 	let filter = $state(page.url.searchParams.get('cat') ?? 'all'), sort = $state('new');
 	const price = (p: (typeof catalog.products)[0]) => Math.min(...p.packs.map((k) => k.price));
 	const list = $derived(
@@ -26,9 +27,9 @@
 		<div class="chips" role="group">
 			{#each chips as c}<button type="button" class:on={filter === c.id} aria-pressed={filter === c.id} onclick={() => (filter = c.id)}>{c.label}</button>{/each}
 		</div>
-		<label class="sort">{s().sort}
-			<select bind:value={sort}><option value="new">{s().sNew}</option><option value="low">{s().sLow}</option><option value="high">{s().sHigh}</option></select>
-		</label>
+		<div class="sort"><span>{s().sort}</span>
+			<Select pill bind:value={sort} title={s().sort} options={[{ value: 'new', label: s().sNew }, { value: 'low', label: s().sLow }, { value: 'high', label: s().sHigh }]} />
+		</div>
 	</div>
 	<div class="grid">
 		{#each list as p, i (p.id)}<ShopCard product={p} tone={i} />{:else}<p class="empty">{s().none}</p>{/each}

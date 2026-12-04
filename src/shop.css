@@ -43,7 +43,6 @@ html[dir=rtl] .see-all:hover b{transform:translateX(-5px)}
 .chips button:hover{border-color:#43392f;transform:translateY(-2px)}
 .chips button.on{background:#43392f;color:#fff8ee;border-color:#43392f}
 .sort{font:600 11px var(--font-body,'DM Sans');letter-spacing:.1em;text-transform:uppercase;color:#6b5f52;display:flex;align-items:center;gap:.6rem}
-.sort select{font:500 13px var(--font-body,'DM Sans');padding:.55rem .9rem;border-radius:99px;border:1.5px solid #43392f33;background:#fffaf2;color:#43392f}
 .empty{grid-column:1/-1;text-align:center;padding:4rem 0;color:#8b7f70}
 
 .related-grid .pcard-art{border-radius:999px 999px 14px 14px}

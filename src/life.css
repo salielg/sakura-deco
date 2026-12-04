@@ -172,3 +172,37 @@ html[dir=rtl] .foot-visit{font-size:14px}
 /* v7: the written address is a link to the shop on Google Maps */
 .addr-link{color:inherit;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent);text-underline-offset:3px;transition:text-decoration-color .2s}
 .addr-link:hover,.addr-link:focus-visible{text-decoration-color:currentColor}
+
+/* v7: themed dropdown (Select.svelte): desktop list under the field, bottom sheet on phones */
+.sel{position:relative}
+.sel-native{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}
+.sel-btn{display:flex;align-items:center;justify-content:space-between;gap:.8rem;width:100%;text-align:start;font:500 15px var(--font-body,'DM Sans');padding:.85rem 1rem;border-radius:14px;border:1.5px solid #3a2a2622;background:#fff;color:var(--ink);cursor:pointer;transition:border-color .25s,box-shadow .25s}
+.sel-btn.empty{color:#8b7d6f}
+.sel-btn svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:rotate .25s}
+.sel-btn[aria-expanded=true] svg{rotate:180deg}
+.sel-btn:hover{border-color:#3a2a2644}
+.sel-btn:focus-visible,.sel-btn[aria-expanded=true]{outline:0;border-color:var(--clay);box-shadow:0 0 0 4px #c0706a22}
+.sel.pill{width:auto}
+.sel.pill .sel-btn{width:auto;font-size:13px;padding:.55rem .9rem;border-radius:99px;border-color:#43392f33;background:#fffaf2;color:#43392f;text-transform:none;letter-spacing:0}
+.sel-pop{inset:auto;margin:0;padding:6px;overflow:auto;max-height:320px;border:1.5px solid #3a2a2622;border-radius:18px;background:#fffaf3;color:var(--ink);box-shadow:0 24px 50px -18px #3a2a2666,0 4px 14px #3a2a2622;font:500 15px var(--font-body,'DM Sans');text-transform:none;letter-spacing:0}
+.sel-pop:not(:popover-open){display:none}
+.sel-pop:popover-open{animation:sel-in .18s cubic-bezier(.2,.8,.2,1)}
+.sel-pop::backdrop{background:transparent}
+.sel-title{display:none}
+.sel-opt{display:flex;align-items:center;justify-content:space-between;gap:1rem;width:100%;text-align:start;padding:.8rem .95rem;border:0;border-radius:12px;background:transparent;cursor:pointer;font:inherit;color:inherit}
+.sel-opt svg{width:18px;height:18px;flex:none;fill:none;stroke:var(--clay-d);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.sel-opt[aria-selected=true]{background:color-mix(in srgb,var(--blush) 65%,#fff);font-weight:600}
+.sel-opt[aria-selected=true] svg{opacity:1}
+.sel-opt:hover,.sel-opt:focus-visible{background:var(--blush);outline:0}
+html[dir=rtl] .sel-btn,html[dir=rtl] .sel-opt{font-family:var(--font-body)}
+@keyframes sel-in{from{opacity:0;translate:0 -6px;scale:.98}}
+@keyframes sel-sheet{from{translate:0 100%}}
+@media(max-width:640px){
+	.sel-pop{left:0;right:0;bottom:0;top:auto;width:auto;max-height:72vh;border-width:1.5px 0 0;border-radius:26px 26px 0 0;padding:10px 10px calc(14px + env(safe-area-inset-bottom,0px))}
+	.sel-pop::backdrop{background:rgba(58,42,38,.45)}
+	.sel-pop:popover-open{animation:sel-sheet .28s cubic-bezier(.2,.8,.2,1)}
+	.sel-title{display:block;position:sticky;top:0;z-index:1;background:#fffaf3;padding:.2rem .95rem .7rem;font:400 1.6rem var(--font-display,'Instrument Serif');color:var(--ink)}
+	.sel-title::before{content:'';display:block;width:42px;height:4px;border-radius:9px;background:#3a2a2633;margin:0 auto .9rem}
+	.sel-opt{padding:1rem .95rem;font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){.sel-pop:popover-open{animation:none}}

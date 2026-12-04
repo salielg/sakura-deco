@@ -64,20 +64,18 @@ export function words(node: HTMLElement) {
 	return reveal(node);
 }
 
-/** Product gallery: mouse tilt + moving shine + magnifier lens, touch swipe. CSS reads --rx/--ry/--mx/--my/--lx/--ly/--sw/--sh and `.lens-on`. */
-export function gallery(node: HTMLElement, opts: { lens: boolean; onswipe: (d: 1 | -1) => void }) {
+/** Product gallery: mouse tilt + moving shine, touch swipe. CSS reads --rx/--ry/--mx/--my. */
+export function gallery(node: HTMLElement, opts: { onswipe: (d: 1 | -1) => void }) {
 	let o = opts, sx = 0, sy = 0;
 	const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 	const set = (k: string, v: string) => node.style.setProperty(k, v);
 	const move = (e: PointerEvent) => {
 		if (e.pointerType !== 'mouse') return;
 		const r = node.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
-		set('--sw', String(r.width)); set('--sh', String(r.height)); set('--lx', String(x)); set('--ly', String(y));
 		set('--mx', `${(x / r.width) * 100}%`); set('--my', `${(y / r.height) * 100}%`);
 		if (!calm) { set('--ry', `${(x / r.width - 0.5) * 7}deg`); set('--rx', `${(y / r.height - 0.5) * -7}deg`); }
-		node.classList.toggle('lens-on', o.lens);
 	};
-	const leave = () => { node.classList.remove('lens-on'); ['--rx', '--ry', '--mx', '--my'].forEach((k) => node.style.removeProperty(k)); };
+	const leave = () => { ['--rx', '--ry', '--mx', '--my'].forEach((k) => node.style.removeProperty(k)); };
 	const down = (e: PointerEvent) => { if (e.pointerType !== 'mouse') { sx = e.clientX; sy = e.clientY; } };
 	const up = (e: PointerEvent) => {
 		if (e.pointerType === 'mouse') return;
@@ -87,7 +85,7 @@ export function gallery(node: HTMLElement, opts: { lens: boolean; onswipe: (d: 1
 	node.addEventListener('pointermove', move); node.addEventListener('pointerleave', leave);
 	node.addEventListener('pointerdown', down); node.addEventListener('pointerup', up);
 	return {
-		update(n: typeof opts) { o = n; if (!n.lens) node.classList.remove('lens-on'); },
+		update(n: typeof opts) { o = n; },
 		destroy() { node.removeEventListener('pointermove', move); node.removeEventListener('pointerleave', leave); node.removeEventListener('pointerdown', down); node.removeEventListener('pointerup', up); }
 	};
 }

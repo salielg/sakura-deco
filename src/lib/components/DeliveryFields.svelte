@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Select from './Select.svelte';
 	import { lang } from '#lib/lang.svelte';
 	import { catalog, OTHER_AREA, mapsHref } from '#lib/catalog';
 	import { s } from '#lib/shopText';
@@ -7,6 +8,7 @@
 	let { method = $bindable('delivery'), area = $bindable(''), city = $bindable('') }: { method?: 'delivery' | 'pickup'; area?: string; city?: string } = $props();
 	let mapOpen = $state(false);
 	const mapsUrl = mapsHref;
+	const areaOptions = $derived([...catalog.delivery.areas.map((a) => ({ value: a.id, label: lang.tr(a) })), { value: OTHER_AREA, label: s().areaOther }]);
 </script>
 
 <div class="pd-method" role="radiogroup" aria-label={lang.t.delivery}>
@@ -16,11 +18,7 @@
 {#if method === 'delivery'}
 	<div class="pd-area">
 		<label><span>{s().area}</span>
-			<select bind:value={area} required>
-				<option value="" disabled>{s().areaPick}</option>
-				{#each catalog.delivery.areas as a (a.id)}<option value={a.id}>{lang.tr(a)}</option>{/each}
-				<option value={OTHER_AREA}>{s().areaOther}</option>
-			</select>
+			<Select bind:value={area} required options={areaOptions} placeholder={s().areaPick} />
 		</label>
 		{#if area === OTHER_AREA}
 			<label><span>{s().otherCity}</span><input bind:value={city} required maxlength="60" autocomplete="address-level2" placeholder={s().otherCityPh} /></label>

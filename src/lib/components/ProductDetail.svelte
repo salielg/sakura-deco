@@ -62,6 +62,22 @@
 	const show = (i: number, d: number) => { slide = d * (lang.code === 'ar' ? -1 : 1); active = i; };
 	const pick = (i: number) => show(i, i > active ? 1 : -1);
 	const go = (d: 1 | -1) => show((active + d + tiles.length) % tiles.length, d);
+	// Tap or click the photo to see it big. A swipe must not also count as a tap.
+	let lb = $state<HTMLDialogElement>(), lbOpen = $state(false), swiped = false;
+	const swipe = (d: 1 | -1) => { swiped = true; setTimeout(() => (swiped = false), 400); go(d); };
+	const openLb = () => { if (!swiped) lbOpen = true; };
+	const lbKey = (e: KeyboardEvent) => {
+		if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+		e.preventDefault();
+		go(((e.key === 'ArrowRight') !== (lang.code === 'ar') ? 1 : -1) as 1 | -1);
+	};
+	$effect(() => {
+		if (!lb) return;
+		if (lbOpen && !lb.open) lb.showModal();
+		else if (!lbOpen && lb.open) lb.close();
+		document.documentElement.style.overflow = lbOpen ? 'hidden' : '';
+		return () => { document.documentElement.style.overflow = ''; };
+	});
 	const stepQty = (d: number) => (qty = Math.min(50, Math.max(1, (Number(qty) || 1) + d)));
 	const stepOne = () => { const el = formEl!.querySelectorAll<HTMLInputElement>('[data-step1]'); for (const i of el) if (!i.reportValidity()) return false; return true; };
 	const goTo = (n: 1 | 2) => { if (n === 2 && !stepOne()) return; step = n; formEl?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); };
@@ -99,15 +115,26 @@
 	<nav class="pd-crumb"><a href="/shop">{lang.code === 'ar' ? '→' : '←'} {s().backShop}</a><span>{catName}</span></nav>
 	<div class="pd-grid">
 		<div class="pd-gallery">
-			<div class="pd-stage" role="group" aria-label={lang.tr(p.name)} use:gallery={{ lens: !tiles[active].style, onswipe: go }}>
+			<div class="pd-stage" role="group" aria-label={lang.tr(p.name)} use:gallery={{ onswipe: swipe }}>
 				<div class="pd-tilt">
 					{#key colorIdx}<span class="pd-halo"></span>{/key}
 					<div class="pd-main" style:--dir={slide}>{#key active}<img src={tiles[active].src} alt={lang.tr(p.name)} style={tiles[active].style} style:view-transition-name="p-{p.id}" fetchpriority="high" />{/key}</div>
 				</div>
-				<div class="pd-lens" aria-hidden="true"><img src={tiles[active].src} alt="" /></div>
+				<button type="button" class="pd-expand" aria-label={s().enlarge} aria-haspopup="dialog" onclick={openLb}>
+					<span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" /></svg></span>
+				</button>
 			</div>
 			<div class="pd-thumbs">{#each tiles as tile, i}<button type="button" aria-label="{lang.tr(p.name)} {i + 1}" aria-pressed={active === i} onclick={() => pick(i)}><img src={tile.src} alt="" style={tile.style} /></button>{/each}</div>
 			<div class="pd-dots">{#each tiles as _, i}<button type="button" aria-label="{lang.tr(p.name)} {i + 1}" aria-current={active === i} onclick={() => pick(i)}></button>{/each}</div>
+			<dialog class="lb" bind:this={lb} onclose={() => (lbOpen = false)} onclick={(e) => { if (e.target === lb) lbOpen = false; }} onkeydown={lbKey} aria-label={lang.tr(p.name)}>
+				<button type="button" class="lb-x" aria-label={s().closeLb} onclick={() => (lbOpen = false)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
+				{#if tiles.length > 1}
+					<button type="button" class="lb-nav lb-prev" aria-label={s().railPrev} onclick={() => go(-1)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7" /></svg></button>
+					<button type="button" class="lb-nav lb-next" aria-label={s().railNext} onclick={() => go(1)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg></button>
+				{/if}
+				<figure class="lb-fig" style:--dir={slide} use:gallery={{ onswipe: go }}>{#key active}<img src={tiles[active].src} alt={lang.tr(p.name)} style={tiles[active].style} />{/key}</figure>
+				{#if tiles.length > 1}<div class="lb-dots">{#each tiles as _, i}<button type="button" aria-label="{lang.tr(p.name)} {i + 1}" aria-current={active === i} onclick={() => pick(i)}></button>{/each}</div>{/if}
+			</dialog>
 		</div>
 		<section class="pd-info">
 			<span class="pd-cat">{catName}</span>
