@@ -52,6 +52,7 @@ collections:
           - { label: Currency, name: currency, widget: string }
           - { label: Turnstile site key, name: turnstileSiteKey, widget: string }
           - { label: WhatsApp number, name: whatsapp, widget: string }
+          - { label: Show WhatsApp buttons, name: showWhatsapp, widget: boolean, default: false, required: false }
           - { label: Instagram link, name: instagram, widget: string, required: false }
           - { label: Hero background - YouTube video id (the part after v=), name: heroYoutube, widget: string, required: false }
           - { label: Hero background - own video file path (for example /video/blossom.mp4; overrides YouTube), name: heroVideo, widget: string, required: false }

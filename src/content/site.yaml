@@ -2,6 +2,8 @@
 currency: MAD
 turnstileSiteKey: 1x00000000000000000000AA
 whatsapp: '+212600000000'
+# Show WhatsApp buttons (hero, footer, product page). Set to true to bring them back.
+showWhatsapp: false
 instagram: ''
 address:
   en: Sakura Déco tailor shop, [ADDRESS PLACEHOLDER]

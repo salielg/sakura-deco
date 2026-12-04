@@ -12,7 +12,7 @@ const products: Product[] = Object.entries(productFiles)
 
 export const catalog: Catalog = {
 	currency: site.currency, turnstileSiteKey: site.turnstileSiteKey,
-	shop: { whatsapp: String(site.whatsapp), instagram: site.instagram || '', address: site.address },
+	shop: { whatsapp: String(site.whatsapp), showWhatsapp: site.showWhatsapp === true, instagram: site.instagram || '', address: site.address },
 	categories: site.categories, products,
 	hero: { youtube: String(site.heroYoutube || ''), video: String(site.heroVideo || '') }
 };

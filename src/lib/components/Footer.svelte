@@ -11,7 +11,7 @@
 		<div class="foot-brand">
 			<img src="/logo.webp" alt="Sakura Déco" />
 			<p>{@html lang.t.footerNote}</p>
-			<a class="btn-solid light" href={wa} target="_blank" rel="noopener">{s().ask} <b>→</b></a>
+			{#if catalog.shop.showWhatsapp}<a class="btn-solid light" href={wa} target="_blank" rel="noopener">{s().ask} <b>→</b></a>{/if}
 		</div>
 		<nav class="foot-col" aria-label="Shop">
 			<h4>{s().shop}</h4>

@@ -25,7 +25,7 @@
 			<p class="deck rv" use:reveal style="--d:.2s">{s().deck}</p>
 			<div class="h-cta rv" use:reveal style="--d:.3s">
 				<a class="btn-solid" href="/shop" use:magnetic>{s().shopNow} <b>→</b></a>
-				<a class="btn-line" href={wa} target="_blank" rel="noopener">{s().ask}</a>
+				{#if catalog.shop.showWhatsapp}<a class="btn-line" href={wa} target="_blank" rel="noopener">{s().ask}</a>{/if}
 			</div>
 		</div>
 		<div class="h-art" use:tilt={{ amount: 2 }}>

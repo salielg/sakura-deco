@@ -81,7 +81,7 @@
 				<Turnstile bind:token bind:this={ts} />
 				<div class="pd-total"><span>{lang.t.total}</span>{#key total}<strong class="bump">{money(total)}</strong>{/key}</div>
 				<button class="btn-solid pd-submit" type="submit" use:magnetic disabled={status === 'sending'}>{status === 'sending' ? lang.t.sending : lang.t.order} <b>→</b></button>
-				<a class="btn-line pd-wa" href={wa} target="_blank" rel="noopener">{s().waOrder}</a>
+				{#if catalog.shop.showWhatsapp}<a class="btn-line pd-wa" href={wa} target="_blank" rel="noopener">{s().waOrder}</a>{/if}
 				<p class="pd-cash">{lang.t.cash}</p>
 				<p class="pd-error" role="alert" hidden={status !== 'err'}>{lang.t.err}</p>
 			</form>
