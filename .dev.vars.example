@@ -1,0 +1,5 @@
+# Copy to .dev.vars for local dev (gitignored). Cloudflare test secret always passes Turnstile.
+TURNSTILE_SECRET=1x0000000000000000000000000000000AA
+DISCORD_ORDERS_WEBHOOK=
+DISCORD_CONTACT_WEBHOOK=
+DISCORD_FEEDBACK_WEBHOOK=

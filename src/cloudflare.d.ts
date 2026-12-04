@@ -4,6 +4,7 @@ declare namespace Cloudflare {
 		TURNSTILE_SECRET: string;
 		DISCORD_ORDERS_WEBHOOK: string;
 		DISCORD_CONTACT_WEBHOOK: string;
+		DISCORD_FEEDBACK_WEBHOOK: string;
 	}
 }
 declare module 'cloudflare:workers' {

@@ -21,13 +21,18 @@ export const POST: RequestHandler = async ({ request }) => {
 	if (!verified) return json({ ok: false }, { status: 403 });
 
 	const name = clip(d.name, 80), phone = clip(d.phone, 20), message = clip(d.message, 1000);
-	if (!name || !/^[+\d][\d\s().-]{6,19}$/.test(phone)) return json({ ok: false }, { status: 400 });
+	// Feedback is anonymous-friendly: name optional, no phone. Contact and orders need both.
+	if (d.kind !== 'feedback' && (!name || !/^[+\d][\d\s().-]{6,19}$/.test(phone))) return json({ ok: false }, { status: 400 });
 
 	let hook: string, embed: Record<string, unknown>;
 	if (d.kind === 'contact') {
 		if (!message) return json({ ok: false }, { status: 400 });
 		hook = env.DISCORD_CONTACT_WEBHOOK;
 		embed = { title: 'New contact message', color: 0xa3834a, fields: [{ name: 'Name', value: name }, { name: 'Phone', value: phone }, { name: 'Message', value: message }] };
+	} else if (d.kind === 'feedback') {
+		if (!message) return json({ ok: false }, { status: 400 });
+		hook = env.DISCORD_FEEDBACK_WEBHOOK;
+		embed = { title: 'New feedback', color: 0xf2b27a, fields: [{ name: 'Name', value: name || 'Anonymous', inline: true }, { name: 'Customer language', value: d.lang === 'ar' ? 'Arabic' : 'English', inline: true }, { name: 'Feedback', value: message }] };
 	} else if (d.kind === 'order') {
 		const p = findProduct(clip(d.product, 60));
 		const k = p?.packs.find((x) => x.id === d.pack);
