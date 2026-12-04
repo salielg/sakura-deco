@@ -1,6 +1,6 @@
 import { json, type RequestHandler } from '@sveltejs/kit';
 import { env } from 'cloudflare:workers';
-import { catalog, findProduct } from '#lib/catalog';
+import { catalog, findProduct, findArea, deliveryFee } from '#lib/catalog';
 
 const clip = (s: unknown, n: number) => String(s ?? '').trim().slice(0, n);
 
@@ -32,16 +32,37 @@ export const POST: RequestHandler = async ({ request }) => {
 		const p = findProduct(clip(d.product, 60));
 		const k = p?.packs.find((x) => x.id === d.pack);
 		const qty = Math.floor(Number(d.qty));
-		const city = clip(d.city, 60);
-		if (!p || !k || !(qty >= 1 && qty <= 50) || !city) return json({ ok: false }, { status: 400 });
+		if (!p || !k || !(qty >= 1 && qty <= 50)) return json({ ok: false }, { status: 400 });
+		if (d.method !== 'delivery' && d.method !== 'pickup') return json({ ok: false }, { status: 400 });
+		const delivery = d.method === 'delivery';
+
+		// Delivery fee is always recomputed here from the chosen neighborhood (never trust the client).
+		let fee = 0, toAgree = false, feeText = 'Free (pickup)', where = clip(d.city, 60), zoneText = '-';
+		if (delivery) {
+			const areaId = clip(d.area, 40);
+			const f = deliveryFee(areaId);
+			if (f === undefined) return json({ ok: false }, { status: 400 });
+			if (f === null) {
+				if (!where) return json({ ok: false }, { status: 400 }); // "somewhere else": we need their city/area
+				where = `Somewhere else: ${where}`; toAgree = true; zoneText = 'Outside zones'; feeText = 'To be agreed by phone';
+			} else {
+				const a = findArea(areaId)!;
+				const z = catalog.delivery.zones.find((x) => x.id === a.zone)!;
+				fee = f; where = a.en; zoneText = z.en; feeText = `${f} ${catalog.currency}`;
+			}
+		}
+		const items = k.price * qty, total = items + fee;
 		hook = env.DISCORD_ORDERS_WEBHOOK;
 		embed = {
 			title: 'New order: ' + p.name.en, url: `${new URL(request.url).origin}/product/${p.id}`, color: 0xecc6ca,
 			fields: [
 				{ name: 'Pack', value: k.label.en, inline: true }, { name: 'Color', value: clip(d.color, 40) || '-', inline: true }, { name: 'Quantity', value: String(qty), inline: true },
-				{ name: 'Total', value: `${k.price * qty} ${catalog.currency} (${k.price} each)` },
-				{ name: 'Customer', value: `${name}\n${phone}\n${city}` },
-				{ name: 'Receive by', value: d.method === 'delivery' ? 'Delivery' : 'Pickup at shop', inline: true },
+				{ name: 'Items', value: `${items} ${catalog.currency} (${k.price} each)` },
+				{ name: 'Delivery fee', value: feeText, inline: true },
+				{ name: 'Total', value: toAgree ? `${items} ${catalog.currency} + delivery to be agreed` : `${total} ${catalog.currency}`, inline: true },
+				{ name: 'Customer', value: [name, phone, where].filter(Boolean).join('\n') },
+				{ name: 'Receive by', value: delivery ? 'Delivery' : 'Pickup at shop', inline: true },
+				{ name: 'Zone', value: zoneText, inline: true },
 				{ name: 'Customer language', value: d.lang === 'ar' ? 'Arabic' : 'English', inline: true },
 				{ name: 'Message', value: message || '-' }
 			]

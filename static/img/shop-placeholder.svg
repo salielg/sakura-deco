@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" role="img" aria-label="Shop placeholder">
+<rect width="600" height="400" fill="#f6d9d4"/>
+<rect y="318" width="600" height="82" fill="#e6d3c3"/>
+<rect x="110" y="120" width="380" height="198" rx="6" fill="#faf3ea"/>
+<path d="M90 120h420l-26-62H116z" fill="#c0706a"/>
+<g fill="#faf3ea"><path d="M116 58h60l-8 62h-60z"/><path d="M236 58h60l-4 62h-60z" opacity="0"/></g>
+<g fill="#a4524e"><path d="M176 58h60l-4 62h-60z"/><path d="M296 58h60l0 62h-60z"/><path d="M416 58h52l16 62h-60z"/></g>
+<path d="M90 120q30 26 60 0q30 26 60 0q30 26 60 0q30 26 60 0q30 26 60 0q30 26 60 0q30 26 30 0z" fill="#c0706a"/>
+<rect x="150" y="150" width="130" height="168" rx="6" fill="#f6e3c4"/>
+<rect x="164" y="164" width="102" height="140" rx="4" fill="#d6dfc6"/>
+<circle cx="215" cy="232" r="22" fill="#f2b27a"/><path d="M193 304q22-48 44 0z" fill="#c0706a" opacity=".5"/>
+<rect x="320" y="150" width="140" height="168" rx="6" fill="#3a2a26"/>
+<rect x="334" y="164" width="112" height="140" rx="4" fill="#faf3ea" opacity=".18"/>
+<circle cx="432" cy="238" r="5" fill="#f2b27a"/>
+<rect x="210" y="94" width="180" height="1" fill="none"/>
+<g fill="#3a2a26" font-family="Georgia,serif" text-anchor="middle"><text x="300" y="100" font-size="15" letter-spacing="3" fill="#faf3ea">SAKURA DÉCO</text></g>
+<g fill="#f6d9d4"><circle cx="76" cy="300" r="9"/><circle cx="526" cy="296" r="7"/></g>
+<rect x="60" y="318" width="26" height="14" rx="3" fill="#a4524e"/><rect x="516" y="318" width="26" height="14" rx="3" fill="#a4524e"/>
+</svg>

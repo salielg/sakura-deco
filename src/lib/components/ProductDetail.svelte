@@ -1,22 +1,32 @@
 <script lang="ts">
 	import { lang } from '#lib/lang.svelte';
-	import { catalog, money } from '#lib/catalog';
+	import { catalog, money, deliveryFee, OTHER_AREA } from '#lib/catalog';
 	import { submit } from '#lib/api';
 	import { magnetic, reveal } from '#lib/actions';
 	import { s } from '#lib/shopText';
 	import Turnstile from './Turnstile.svelte';
 	import ShopCard from './ShopCard.svelte';
+	import ZoneMap from './ZoneMap.svelte';
 	import type { Product } from '#lib/types';
 	let { product: p }: { product: Product } = $props();
 
 	let colorIdx = $state(0), packIdx = $state(0), qty = $state(1);
-	let name = $state(''), phone = $state(''), city = $state(''), message = $state(''), website = $state('');
+	let name = $state(''), phone = $state(''), area = $state(''), city = $state(''), mapOpen = $state(false), message = $state(''), website = $state('');
 	let method = $state<'delivery' | 'pickup'>('delivery');
 	let token = $state('');
 	let status = $state<'idle' | 'sending' | 'ok' | 'err'>('idle');
 	let ts: Turnstile;
 	const pack = $derived(p.packs[packIdx]);
-	const total = $derived(pack.price * (qty || 1));
+	const items = $derived(pack.price * (qty || 1));
+	// Delivery fee: number = fixed by zone, null = "somewhere else" (agreed by phone) or no neighborhood chosen yet. The server recomputes it.
+	const fee = $derived(method === 'pickup' || !area ? 0 : (deliveryFee(area) ?? null));
+	const total = $derived(items + (fee ?? 0));
+	const feeLabel = $derived(method === 'pickup' ? s().free : !area ? '—' : fee === null ? s().toAgree : money(fee));
+	const mapsUrl = $derived(catalog.pickup.mapsUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(catalog.shop.address.en)}`);
+	const areaLabel = (a: { id: string; zone: string; en: string; ar: string }) => {
+		const f = deliveryFee(a.id);
+		return typeof f === 'number' ? `${lang.tr(a)} · ${money(f)}` : lang.tr(a);
+	};
 	const cat = $derived(catalog.categories.find((c) => c.id === p.category));
 	const catName = $derived(cat ? lang.tr(cat) : '');
 	const related = $derived(catalog.products.filter((x) => x.id !== p.id).slice(0, 4));
@@ -33,9 +43,9 @@
 		const f = e.currentTarget as HTMLFormElement;
 		if (!f.reportValidity()) return;
 		status = 'sending';
-		const ok = await submit({ kind: 'order', product: p.id, pack: pack.id, color: p.colors[colorIdx].en, qty, name, phone, city, method, message, website, lang: lang.code, 'cf-turnstile-response': token });
+		const ok = await submit({ kind: 'order', product: p.id, pack: pack.id, color: p.colors[colorIdx].en, qty, name, phone, city: method === 'delivery' && area === OTHER_AREA ? city : '', method, area: method === 'delivery' ? area : '', message, website, lang: lang.code, 'cf-turnstile-response': token });
 		status = ok ? 'ok' : 'err';
-		if (ok) { name = phone = city = message = ''; qty = 1; }
+		if (ok) { name = phone = area = city = message = ''; qty = 1; }
 		ts?.reset();
 	}
 </script>
@@ -52,7 +62,7 @@
 		<section class="pd-info">
 			<span class="pd-cat">{catName}</span>
 			<h1>{lang.tr(p.name)}</h1>
-			{#key total}<p class="pd-price bump">{money(pack.price)}</p>{/key}
+			{#key items}<p class="pd-price bump">{money(pack.price)}</p>{/key}
 			<p class="pd-desc">{lang.tr(p.desc)}</p>
 			<div class="pd-block"><p class="pd-label">{lang.t.color}: <b>{lang.tr(p.colors[colorIdx])}</b></p>
 				<div class="pd-swatches">{#each p.colors as c, i}<button type="button" aria-label={lang.tr(c)} aria-pressed={colorIdx === i} onclick={() => (colorIdx = i)}><i style:background={c.hex ?? '#e6dfd3'}></i></button>{/each}</div></div>
@@ -68,17 +78,42 @@
 					<label><span>{lang.t.fullName}</span><input bind:value={name} required maxlength="80" autocomplete="name" placeholder={lang.t.namePlaceholder} /></label>
 					<label><span>{lang.t.phone}</span><input bind:value={phone} required type="tel" maxlength="20" autocomplete="tel" placeholder={lang.t.phonePlaceholder} /></label>
 				</div>
-				<div class="pd-row">
-					<label><span>{lang.t.city}</span><input bind:value={city} required maxlength="60" autocomplete="address-level2" placeholder={lang.t.cityPlaceholder} /></label>
-					<div class="pd-qty"><span>{lang.t.quantity}</span><div><button type="button" aria-label={lang.t.decrease} onclick={() => step(-1)}>−</button><input type="number" min="1" max="50" bind:value={qty} aria-label={lang.t.quantity} /><button type="button" aria-label={lang.t.increase} onclick={() => step(1)}>+</button></div></div>
-				</div>
 				<div class="pd-method" role="radiogroup" aria-label={lang.t.delivery}>
 					<label class:on={method === 'delivery'}><input type="radio" bind:group={method} value="delivery" />{lang.t.deliveryHome}</label>
 					<label class:on={method === 'pickup'}><input type="radio" bind:group={method} value="pickup" />{lang.t.deliveryShop}</label>
 				</div>
+				{#if method === 'delivery'}
+					<div class="pd-area">
+						<label><span>{s().area}</span>
+							<select bind:value={area} required>
+								<option value="" disabled>{s().areaPick}</option>
+								{#each catalog.delivery.areas as a (a.id)}<option value={a.id}>{areaLabel(a)}</option>{/each}
+								<option value={OTHER_AREA}>{s().areaOther}</option>
+							</select>
+						</label>
+						{#if area === OTHER_AREA}
+							<label><span>{s().otherCity}</span><input bind:value={city} required maxlength="60" autocomplete="address-level2" placeholder={s().otherCityPh} /></label>
+							<p class="pd-feenote">{s().feeNote}</p>
+						{/if}
+						<button type="button" class="pd-zonebtn" onclick={() => (mapOpen = true)}>{s().seeZone}</button>
+					</div>
+				{:else}
+					<div class="pd-pick">
+						<a class="btn-line pd-mapsbtn" href={mapsUrl} target="_blank" rel="noopener">{s().pickMaps}</a>
+						<div class="pd-pickcard">
+							<img src={catalog.pickup.image} alt={s().pickAlt} loading="lazy" />
+							<div>
+								<h4>{s().pickTitle}</h4>
+								<dl><div><dt>{s().pickAddr}</dt><dd>{lang.tr(catalog.shop.address)}</dd></div><div><dt>{s().pickHours}</dt><dd>{lang.tr(catalog.pickup.hours)}</dd></div></dl>
+							</div>
+						</div>
+					</div>
+				{/if}
+				<div class="pd-qty"><span>{lang.t.quantity}</span><div><button type="button" aria-label={lang.t.decrease} onclick={() => step(-1)}>−</button><input type="number" min="1" max="50" bind:value={qty} aria-label={lang.t.quantity} /><button type="button" aria-label={lang.t.increase} onclick={() => step(1)}>+</button></div></div>
 				<label class="pd-msg"><span>{lang.t.message}</span><textarea bind:value={message} rows="2" maxlength="500" placeholder={lang.t.messagePlaceholder}></textarea></label>
 				<input class="hp" bind:value={website} tabindex="-1" autocomplete="off" aria-hidden="true" />
 				<Turnstile bind:token bind:this={ts} />
+				<div class="pd-lines"><div><span>{s().itemsLine}</span><b>{money(items)}</b></div><div><span>{s().zoneFee}</span><b>{feeLabel}</b></div></div>
 				<div class="pd-total"><span>{lang.t.total}</span>{#key total}<strong class="bump">{money(total)}</strong>{/key}</div>
 				<button class="btn-solid pd-submit" type="submit" use:magnetic disabled={status === 'sending'}>{status === 'sending' ? lang.t.sending : lang.t.order} <b>→</b></button>
 				{#if catalog.shop.showWhatsapp}<a class="btn-line pd-wa" href={wa} target="_blank" rel="noopener">{s().waOrder}</a>{/if}
@@ -88,6 +123,7 @@
 			{/if}
 		</section>
 	</div>
+	<ZoneMap bind:open={mapOpen} selected={area} onpick={(id) => (area = id)} />
 	<section class="pd-related">
 		<h2 class="words" use:reveal>{lang.t.related}</h2>
 		<div class="grid">{#each related as r, i (r.id)}<ShopCard product={r} tone={i + 1} />{/each}</div>

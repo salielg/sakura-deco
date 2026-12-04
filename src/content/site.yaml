@@ -21,5 +21,52 @@ categories:
 - id: holders
   en: Photo holders
   ar: حوامل الصور
+# Delivery fee by zone (MAD). Neighborhoods point at a zone. Placeholder areas: the owner will correct them.
+delivery:
+  zones:
+  - id: z1
+    fee: 10
+    en: Zone 1
+    ar: المنطقة 1
+  - id: z2
+    fee: 20
+    en: Zone 2
+    ar: المنطقة 2
+  areas:
+  - id: sidi-moussa
+    zone: z1
+    en: Sidi Moussa
+    ar: سيدي موسى
+  - id: tabriquet
+    zone: z1
+    en: Tabriquet
+    ar: تابريكت
+  - id: hay-salam
+    zone: z1
+    en: Hay Salam
+    ar: حي السلام
+  - id: bettana
+    zone: z2
+    en: Bettana
+    ar: بطانة
+  - id: medina
+    zone: z2
+    en: Medina
+    ar: المدينة العتيقة
+  - id: hay-karima
+    zone: z2
+    en: Hay Karima
+    ar: حي كريمة
+  - id: lamrissa
+    zone: z2
+    en: Lamrissa
+    ar: لمريسة
+# Pickup card. Leave mapsUrl empty to search the address on Google Maps. image: replace with a real photo of the shop.
+pickup:
+  mapsUrl: ''
+  image: /img/shop-placeholder.svg
+  hours:
+    en: Monday to Saturday, 10:00 to 19:00
+    ar: من الإثنين إلى السبت، 10:00 إلى 19:00
 heroYoutube: yZSN-tWHO0E
 heroVideo: ""
