@@ -4,7 +4,7 @@
 .pd-crumb a{color:var(--ink);text-decoration:none}.pd-crumb a:hover{color:var(--clay)}.pd-crumb span{color:var(--clay)}
 .pd-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(2rem,5vw,5rem);align-items:start}
 .pd-gallery{position:sticky;top:calc(var(--header-h,80px) + 1rem)}
-.pd-main{aspect-ratio:4/5;border-radius:999px 999px 28px 28px;overflow:hidden;background:var(--blush);box-shadow:0 30px 50px -34px #a4524e}
+.pd-main{aspect-ratio:4/5;border-radius:26px;overflow:hidden;background:var(--blush);box-shadow:0 30px 50px -34px #a4524e}
 .pd-main img{width:100%;height:100%;object-fit:cover;animation:pagein .6s both}
 .pd-thumbs{display:flex;gap:.7rem;margin-block-start:1rem}
 .pd-thumbs button{width:84px;aspect-ratio:1;border-radius:16px;overflow:hidden;border:2.5px solid transparent;padding:0;cursor:pointer;background:var(--blush);transition:transform .3s,border-color .3s}
@@ -123,7 +123,7 @@ html[dir=rtl] .zm-head h3{font-family:var(--font-display);font-weight:600}
 .pd{--hex:#e6dfd3;transition:--hex .8s ease;background:linear-gradient(180deg,color-mix(in srgb,var(--hex) 13%,#fbf0e8),var(--cream) 560px)}
 .pd-stage{position:relative;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
 .pd-tilt{position:relative;transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .6s cubic-bezier(.2,.8,.2,1)}
-.pd-halo{position:absolute;inset:-5% -9% -2%;z-index:0;border-radius:999px 999px 48px 48px;background:radial-gradient(closest-side,color-mix(in srgb,var(--hex) 75%,#fff),transparent);opacity:.6;animation:pd-halo .9s cubic-bezier(.2,.8,.2,1) both}
+.pd-halo{position:absolute;inset:-5% -9% -2%;z-index:0;border-radius:40px;background:radial-gradient(closest-side,color-mix(in srgb,var(--hex) 75%,#fff),transparent);opacity:.6;animation:pd-halo .9s cubic-bezier(.2,.8,.2,1) both}
 @keyframes pd-halo{from{opacity:0;scale:.82}}
 .pd-main{position:relative;z-index:1;box-shadow:0 34px 54px -34px color-mix(in srgb,var(--hex) 60%,#a4524e);transition:box-shadow .8s}
 .pd-main img{animation:pd-in .6s cubic-bezier(.2,.8,.2,1) both}
@@ -227,7 +227,7 @@ html[dir=rtl] .pd-bar .btn-solid b.pd-bar-price{scale:none}
 html[dir=rtl] .pd-hold b{letter-spacing:0;text-transform:none;font-size:13px}
 
 /* v7: tap/click the photo to enlarge (replaces the mouse magnifier) */
-.pd-expand{position:absolute;inset:0;z-index:4;padding:0;border:0;background:transparent;cursor:zoom-in;border-radius:999px 999px 28px 28px}
+.pd-expand{position:absolute;inset:0;z-index:4;padding:0;border:0;background:transparent;cursor:zoom-in;border-radius:26px}
 .pd-expand span{position:absolute;inset-inline-end:14px;bottom:14px;width:42px;height:42px;display:grid;place-items:center;border-radius:50%;background:#fffaf3;color:var(--ink);box-shadow:0 6px 18px -6px #3a2a2666;transition:scale .3s cubic-bezier(.2,.8,.2,1)}
 .pd-expand svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .pd-expand:hover span,.pd-expand:focus-visible span{scale:1.1}
