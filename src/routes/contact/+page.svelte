@@ -3,6 +3,9 @@
 	import { submit } from '#lib/api';
 	import { magnetic } from '#lib/actions';
 	import Turnstile from '#lib/components/Turnstile.svelte';
+	import { catalog } from '#lib/catalog';
+	import { s } from '#lib/shopText';
+	const wa = `https://wa.me/${catalog.shop.whatsapp.replace(/\D/g, '')}`;
 	let name = $state(''), phone = $state(''), message = $state(''), website = $state('');
 	let token = $state('');
 	let status = $state<'idle' | 'sending' | 'ok' | 'err'>('idle');
@@ -27,6 +30,7 @@
 			<p class="eyebrow">{lang.t.contactEyebrow}</p>
 			<h1>{@html lang.t.contactTitle}</h1>
 			<p>{lang.t.contactBody}</p>
+			<a class="btn-solid contact-wa" href={wa} target="_blank" rel="noopener">{s().ask} <b>→</b></a>
 			<div class="contact-aside"><span class="tiny-flower">✳</span><span>{@html lang.t.contactAside}</span></div>
 		</div>
 		<form class="contact-form" {onsubmit} novalidate>
