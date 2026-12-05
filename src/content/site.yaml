@@ -2,17 +2,10 @@ currency: MAD
 url: https://sakuradeco.shop
 turnstileSiteKey: 0x4AAAAAAGfnXaRur4My-r0F
 whatsapp: '+212777631363'
-showWhatsapp: true
+showWhatsapp: false
 instagram: https://www.instagram.com/sakuradeco_1
 heroYoutube: yZSN-tWHO0E
 heroVideo: ''
-pickup:
-  holdDays: 3
-  mapsUrl: https://maps.app.goo.gl/8waSDBnxDEknsfFM8
-  image: /img/shop-placeholder.svg
-  hours:
-    en: Monday to Saturday, 10:00 to 19:00
-    ar: من الإثنين إلى السبت، 10:00 إلى 19:00
 comingSoon:
   enabled: false
   launchDate: 2026-12-05T00:00:00
@@ -22,9 +15,6 @@ comingSoon:
   message:
     en: Sakura Déco is getting ready to open. Hand-cast decor from Morocco, made in small batches. Come back soon.
     ar: يستعد ساكورا ديكو للافتتاح. ديكور مصبوب يدويًا من المغرب، يُصنع بكميات صغيرة. عودوا إلينا قريبًا.
-address:
-  en: Tailor shop Sidi Moussa, Salé
-  ar: محل الخياطة سيدي موسى، سلا
 categories:
   - id: candles
     en: Candles & incense

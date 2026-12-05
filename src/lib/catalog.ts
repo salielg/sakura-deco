@@ -13,9 +13,8 @@ const products: Product[] = Object.entries(productFiles)
 export const catalog: Catalog = {
 	siteUrl: String(site.url || 'https://sakuradeco.shop').replace(/\/$/, ''),
 	currency: site.currency, turnstileSiteKey: site.turnstileSiteKey,
-	shop: { whatsapp: String(site.whatsapp), showWhatsapp: site.showWhatsapp === true, instagram: site.instagram || '', address: site.address },
+	shop: { whatsapp: String(site.whatsapp), showWhatsapp: site.showWhatsapp === true, instagram: site.instagram || '' },
 	delivery: { fee: Number(site.delivery?.fee ?? 29), freeFrom: Number(site.delivery?.freeFrom ?? 200) },
-	pickup: { holdDays: Math.max(1, Number(site.pickup?.holdDays ?? 3)), mapsUrl: String(site.pickup?.mapsUrl || ''), image: String(site.pickup?.image || ''), hours: site.pickup?.hours ?? { en: '', ar: '' } },
 	categories: site.categories, products,
 	comingSoon: {
 		enabled: site.comingSoon?.enabled === true,
@@ -25,8 +24,6 @@ export const catalog: Catalog = {
 	},
 	hero: { youtube: String(site.heroYoutube || ''), video: String(site.heroVideo || '') }
 };
-// Where the address and the Maps buttons lead: the owner's link, or a Google Maps search of the English address when none is set.
-export const mapsHref = catalog.pickup.mapsUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(catalog.shop.address.en)}`;
 export const findProduct = (id: string) => catalog.products.find((p) => p.id === id);
 // LRI/PDI keep "45 MAD" in order inside right-to-left text
 export const money = (n: number) => `\u2066${n} ${catalog.currency}\u2069`;

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { lang } from '#lib/lang.svelte';
-	import { catalog, mapsHref } from '#lib/catalog';
+	import { catalog } from '#lib/catalog';
 	import { reveal } from '#lib/actions';
 	import { submit } from '#lib/api';
 	import { s } from '#lib/shopText';
@@ -28,7 +28,6 @@
 		<div class="foot-brand">
 			<img src="/logo.webp" alt="Sakura Déco" />
 			<p>{@html lang.t.footerNote}</p>
-			<div class="foot-visit"><b>{s().visit}</b><span><a class="addr-link" href={mapsHref} target="_blank" rel="noopener">{lang.tr(catalog.shop.address)}</a></span><span>{lang.tr(catalog.pickup.hours)}</span></div>
 			{#if catalog.shop.showWhatsapp}<a class="btn-solid light" href={wa} target="_blank" rel="noopener">{s().ask} <b>→</b></a>{/if}
 		</div>
 		<nav class="foot-col" aria-label="Shop">

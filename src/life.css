@@ -145,8 +145,6 @@ html[dir=rtl] .submit-button span{font-size:16px;font-weight:700}
 @media (max-width:520px){html[dir=rtl] .pd-method label{font-size:14px;white-space:nowrap;padding-inline:.4rem}}
 
 /* Phase 4: compact footer + feedback */
-.foot-visit{display:grid;gap:.2rem;font-size:13px;line-height:1.55;color:#f5e9dccc;margin-block-end:1rem}
-.foot-visit b{font:600 11px var(--font-body,'DM Sans');letter-spacing:.18em;text-transform:uppercase;color:var(--apricot);margin-block-end:.3rem}
 .foot-col a,.foot-col .ft-fbtn{font-size:14px}
 .ft-fbtn{display:inline-flex;align-items:center;gap:.5rem;width:fit-content;margin-block-start:.5rem;background:#ffffff14;color:#f5e9dc;border:1px solid #ffffff2e;border-radius:99px;padding:.5rem 1rem;font-family:var(--font-body,'DM Sans');font-weight:600;cursor:pointer;transition:background .25s,border-color .25s,color .25s}
 .ft-fbtn:hover,.ft-fbtn[aria-expanded=true]{background:var(--apricot);border-color:var(--apricot);color:var(--cocoa)}
@@ -163,13 +161,9 @@ html[dir=rtl] .submit-button span{font-size:16px;font-weight:700}
 .ft-cancel{background:none;border:0;color:#f5e9dcb3;font:600 13px var(--font-body,'DM Sans');cursor:pointer;padding:.6rem .4rem}.ft-cancel:hover{color:#fff}
 .ft-err{margin:0;background:#fde4e0;color:#8a2f2a;padding:.6rem .8rem;border-radius:12px;font-size:13px}
 @media(max-width:800px){.foot-main{gap:1.6rem 1.2rem}.foot-contact:has(.ft-fb){grid-column:1/-1}.foot-col{gap:.55rem}}
-html[dir=rtl] .foot-visit b,html[dir=rtl] .ft-fb label span{letter-spacing:0;text-transform:none;font-size:13px}
+html[dir=rtl] .ft-fb label span{letter-spacing:0;text-transform:none;font-size:13px}
 html[dir=rtl] .ft-fbtn,html[dir=rtl] .ft-send,html[dir=rtl] .ft-cancel{font-size:14px}
-html[dir=rtl] .foot-visit{font-size:14px}
 
-/* v7: the written address is a link to the shop on Google Maps */
-.addr-link{color:inherit;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent);text-underline-offset:3px;transition:text-decoration-color .2s}
-.addr-link:hover,.addr-link:focus-visible{text-decoration-color:currentColor}
 
 /* v7: themed dropdown (Select.svelte): desktop list under the field, bottom sheet on phones */
 .sel{position:relative}

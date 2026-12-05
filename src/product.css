@@ -207,3 +207,5 @@ html[dir=rtl] .lb-nav svg{scale:-1 1}
 	.lb-nav{display:none}
 }
 @media(prefers-reduced-motion:reduce){.lb[open],.lb-fig img{animation:none}}
+
+.contact-wa{display:inline-flex;margin-block-start:1.6rem;text-decoration:none}

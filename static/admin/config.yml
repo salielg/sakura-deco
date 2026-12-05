@@ -63,19 +63,6 @@ collections:
           - { label: Instagram link, name: instagram, widget: string, required: false }
           - { label: Hero background - YouTube video id (the part after v=), name: heroYoutube, widget: string, required: false }
           - { label: Hero background - own video file path (for example /video/blossom.mp4; overrides YouTube), name: heroVideo, widget: string, required: false }
-          - label: Pickup
-            name: pickup
-            widget: object
-            required: false
-            fields:
-              - { label: Days to collect an order after the confirmation call (then it is cancelled), name: holdDays, widget: number, value_type: int, default: 3, min: 1, required: false }
-              - { label: Google Maps share link (leave empty to search the written address), name: mapsUrl, widget: string, required: false }
-              - { label: Shop photo path (for example /img/shop.webp), name: image, widget: string, required: false }
-              - label: Opening hours
-                name: hours
-                widget: object
-                required: false
-                fields: [{ label: English, name: en, widget: string, required: false }, { label: Arabic, name: ar, widget: string, required: false }]
           - label: Coming soon page
             name: comingSoon
             widget: object
@@ -91,10 +78,6 @@ collections:
                 name: message
                 widget: object
                 fields: [{ label: English, name: en, widget: text }, { label: Arabic, name: ar, widget: text }]
-          - label: Shop address
-            name: address
-            widget: object
-            fields: [{ label: English, name: en, widget: string }, { label: Arabic, name: ar, widget: string }]
           - label: Categories
             name: categories
             widget: list
