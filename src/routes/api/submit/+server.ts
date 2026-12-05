@@ -1,6 +1,7 @@
 import { json, type RequestHandler } from '@sveltejs/kit';
 import { env } from 'cloudflare:workers';
-import { catalog, findProduct, findArea, isKnownArea, deliveryFee, OTHER_AREA } from '#lib/catalog';
+import { catalog, findProduct, deliveryFee } from '#lib/catalog';
+import { findCity } from '#lib/cities';
 
 const clip = (s: unknown, n: number) => String(s ?? '').trim().slice(0, n);
 const MAX_LINES = 15; // keep in sync with MAX_LINES in cart.svelte.ts (Discord allows 25 embed fields)
@@ -8,26 +9,13 @@ const MAX_LINES = 15; // keep in sync with MAX_LINES in cart.svelte.ts (Discord 
 const ALPHA = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
 const newRef = () => 'SD-' + Array.from(crypto.getRandomValues(new Uint8Array(5)), (b) => ALPHA[b % ALPHA.length]).join('');
 
-/** Delivery method, area and fee, always recomputed here (never trusted from the client). Null = invalid. */
+/** Delivery city and fee, always recomputed here (never trusted from the client). Null = invalid. */
 function resolveDelivery(d: Record<string, unknown>, items: number) {
-	if (d.method !== 'delivery' && d.method !== 'pickup') return null;
-	const delivery = d.method === 'delivery';
-	let fee = 0, where = clip(d.city, 60), zoneText = '-';
-	if (delivery) {
-		const areaId = clip(d.area, 40);
-		if (!isKnownArea(areaId)) return null;
-		if (areaId === OTHER_AREA) {
-			if (!where) return null; // "somewhere else": we need their city/area
-			where = `Somewhere else: ${where}`; zoneText = 'Outside zones: confirm delivery with the customer';
-		} else {
-			const a = findArea(areaId)!;
-			const z = catalog.delivery.zones.find((x) => x.id === a.zone);
-			where = a.en; zoneText = z?.en ?? '-';
-		}
-		fee = deliveryFee(items);
-	}
-	const feeText = !delivery ? 'Free (pickup)' : fee === 0 ? `Free (orders of ${catalog.delivery.freeFrom}+ ${catalog.currency})` : `${fee} ${catalog.currency}`;
-	return { delivery, fee, where, zoneText, feeText };
+	const c = findCity(clip(d.city, 60));
+	if (!c) return null;
+	const fee = deliveryFee(items);
+	const feeText = fee === 0 ? `Free (orders of ${catalog.delivery.freeFrom}+ ${catalog.currency})` : `${fee} ${catalog.currency}`;
+	return { fee, where: c.en, feeText };
 }
 
 export const POST: RequestHandler = async ({ request }) => {
@@ -85,8 +73,6 @@ export const POST: RequestHandler = async ({ request }) => {
 			{ name: 'Delivery fee', value: dl.feeText, inline: true },
 			{ name: 'Total', value: `${total} ${cur}`, inline: true },
 			{ name: 'Customer', value: [name, phone, dl.where].filter(Boolean).join('\n') },
-			{ name: 'Receive by', value: dl.delivery ? 'Delivery' : 'Pickup at shop', inline: true },
-			{ name: 'Zone', value: dl.zoneText, inline: true },
 			{ name: 'Customer language', value: d.lang === 'ar' ? 'Arabic' : 'English', inline: true },
 			{ name: 'Message', value: message || '-' }
 		];

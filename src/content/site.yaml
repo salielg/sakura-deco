@@ -36,41 +36,5 @@ categories:
     en: Table decor
     ar: ديكور الطاولة
 delivery:
-  areas:
-    - ar: سيدي موسى
-      en: Sidi Moussa
-      id: sidi-moussa
-      zone: z1
-    - ar: تابريكت
-      en: Tabriquet
-      id: tabriquet
-      zone: z1
-    - ar: حي السلام
-      en: Hay Salam
-      id: hay-salam
-      zone: z1
-    - ar: بطانة
-      en: Bettana
-      id: bettana
-      zone: z2
-    - ar: المدينة العتيقة
-      en: Medina
-      id: medina
-      zone: z2
-    - ar: حي كريمة
-      en: Hay Karima
-      id: hay-karima
-      zone: z2
-    - ar: لمريسة
-      en: Lamrissa
-      id: lamrissa
-      zone: z2
   fee: 29
   freeFrom: 200
-  zones:
-    - ar: المنطقة 1
-      en: Zone 1
-      id: z1
-    - ar: المنطقة 2
-      en: Zone 2
-      id: z2

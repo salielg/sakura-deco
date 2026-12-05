@@ -14,7 +14,7 @@ export const catalog: Catalog = {
 	siteUrl: String(site.url || 'https://sakuradeco.shop').replace(/\/$/, ''),
 	currency: site.currency, turnstileSiteKey: site.turnstileSiteKey,
 	shop: { whatsapp: String(site.whatsapp), showWhatsapp: site.showWhatsapp === true, instagram: site.instagram || '', address: site.address },
-	delivery: { fee: Number(site.delivery?.fee ?? 29), freeFrom: Number(site.delivery?.freeFrom ?? 200), zones: site.delivery?.zones ?? [], areas: site.delivery?.areas ?? [] },
+	delivery: { fee: Number(site.delivery?.fee ?? 29), freeFrom: Number(site.delivery?.freeFrom ?? 200) },
 	pickup: { holdDays: Math.max(1, Number(site.pickup?.holdDays ?? 3)), mapsUrl: String(site.pickup?.mapsUrl || ''), image: String(site.pickup?.image || ''), hours: site.pickup?.hours ?? { en: '', ar: '' } },
 	categories: site.categories, products,
 	comingSoon: {
@@ -30,9 +30,5 @@ export const mapsHref = catalog.pickup.mapsUrl || `https://www.google.com/maps/s
 export const findProduct = (id: string) => catalog.products.find((p) => p.id === id);
 // LRI/PDI keep "45 MAD" in order inside right-to-left text
 export const money = (n: number) => `\u2066${n} ${catalog.currency}\u2069`;
-// Delivery: one flat fee for every city, free once the items total reaches `freeFrom`. Pickup is always free (callers handle that).
-// 'other' (somewhere else) is accepted too: same fee, the owner confirms by phone.
-export const OTHER_AREA = 'other';
-export const findArea = (id: string) => catalog.delivery.areas.find((a) => a.id === id);
-export const isKnownArea = (id: string) => id === OTHER_AREA || !!findArea(id);
+// Delivery only: one flat fee for every city (the list is in cities.ts), free once the items total reaches `freeFrom`.
 export const deliveryFee = (items: number) => (items >= catalog.delivery.freeFrom ? 0 : catalog.delivery.fee);

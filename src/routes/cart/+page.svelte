@@ -4,7 +4,7 @@
 	import { fly } from 'svelte/transition';
 	import { Tween } from 'svelte/motion';
 	import { lang } from '#lib/lang.svelte';
-	import { catalog, money, deliveryFee, OTHER_AREA } from '#lib/catalog';
+	import { catalog, money, deliveryFee } from '#lib/catalog';
 	import { cart, resolve, MAX_QTY } from '#lib/cart.svelte';
 	import { send } from '#lib/api';
 	import { magnetic } from '#lib/actions';
@@ -18,16 +18,15 @@
 	let ready = $state(false);
 	onMount(() => { cart.load(); ready = true; });
 
-	let name = $state(''), phone = $state(''), area = $state(''), city = $state(''), message = $state(''), website = $state('');
-	let method = $state<'delivery' | 'pickup'>('delivery');
+	let name = $state(''), phone = $state(''), city = $state(''), message = $state(''), website = $state('');
 	let token = $state('');
 	let status = $state<'idle' | 'sending' | 'ok' | 'err'>('idle');
 	let ts = $state<Turnstile>();
-	let done = $state<{ ref?: string; lines: DoneLine[]; fee: number; total: number; method: 'delivery' | 'pickup' }>();
+	let done = $state<{ ref?: string; lines: DoneLine[]; fee: number; total: number }>();
 
 	const rows = $derived(cart.lines.map((l, i) => ({ l, i, r: resolve(l)!, key: `${l.product}|${l.pack}|${l.color}` })).filter((x) => x.r));
 	const items = $derived(cart.items);
-	const fee = $derived(method === 'pickup' ? 0 : deliveryFee(items));
+	const fee = $derived(deliveryFee(items));
 	const total = $derived(items + fee);
 	const toFree = $derived(Math.max(0, catalog.delivery.freeFrom - items));
 	const still = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -46,13 +45,13 @@
 		status = 'sending';
 		const res = await send({
 			kind: 'cart', items: cart.lines.map((l) => ({ product: l.product, pack: l.pack, color: l.color, qty: l.qty })),
-			name, phone, method, area: method === 'delivery' ? area : '', city: method === 'delivery' && area === OTHER_AREA ? city : '',
+			name, phone, city,
 			message, website, lang: lang.code, 'cf-turnstile-response': token
 		});
 		if (res.ok) {
-			done = { ref: res.ref, method, fee, total, lines: rows.map(({ l, r }) => ({ img: r.c.image ?? r.p.images[0], name: lang.tr(r.p.name), detail: `${l.qty} × ${detail(r)}`, price: r.k.price * l.qty })) };
+			done = { ref: res.ref, fee, total, lines: rows.map(({ l, r }) => ({ img: r.c.image ?? r.p.images[0], name: lang.tr(r.p.name), detail: `${l.qty} × ${detail(r)}`, price: r.k.price * l.qty })) };
 			cart.clear();
-			name = phone = area = city = message = '';
+			name = phone = city = message = '';
 		}
 		status = res.ok ? 'ok' : 'err';
 		ts?.reset();
@@ -115,12 +114,12 @@
 							<label><span>{lang.t.fullName}</span><input bind:value={name} required maxlength="80" autocomplete="name" placeholder={lang.t.namePlaceholder} /></label>
 							<label><span>{lang.t.phone}</span><input bind:value={phone} required type="tel" maxlength="20" autocomplete="tel" placeholder={lang.t.phonePlaceholder} /></label>
 						</div>
-						<DeliveryFields bind:method bind:area bind:city />
+						<DeliveryFields bind:city />
 						<label class="pd-msg"><span>{lang.t.message}</span><textarea bind:value={message} rows="2" maxlength="500" placeholder={lang.t.messagePlaceholder}></textarea></label>
 						<input class="hp" bind:value={website} tabindex="-1" autocomplete="off" aria-hidden="true" />
 						<Turnstile bind:token bind:this={ts} />
 						<div class="pd-lines"><div><span>{s().itemsLine}</span><b>{money(Math.round(tItems.current))}</b></div><div><span>{s().zoneFee}</span><b>{feeLabel}</b></div></div>
-						{#if method === 'delivery'}<p class="pd-freehint" class:got={toFree === 0} aria-live="polite">{toFree === 0 ? s().freeGot : fill(s().freeAdd, toFree)}</p>{/if}
+						<p class="pd-freehint" class:got={toFree === 0} aria-live="polite">{toFree === 0 ? s().freeGot : fill(s().freeAdd, toFree)}</p>
 						<div class="pd-total"><span>{lang.t.total}</span><strong>{money(Math.round(tTotal.current))}</strong></div>
 						<button class="btn-solid pd-submit" type="submit" use:magnetic disabled={status === 'sending'}>{status === 'sending' ? lang.t.sending : s().sendOrder} <b>→</b></button>
 						<p class="pd-cash">{lang.t.cash}</p>

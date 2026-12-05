@@ -1,12 +1,12 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { lang } from '#lib/lang.svelte';
-	import { money, catalog } from '#lib/catalog';
+	import { money } from '#lib/catalog';
 	import { s } from '#lib/shopText';
 	import PetalBurst from './PetalBurst.svelte';
 	export type DoneLine = { img: string; name: string; detail: string; price: number };
 	// Shown after a successful order (product page and cart): petals fall, the card stamps in with a summary.
-	let { ref, lines, fee, total, method }: { ref?: string; lines: DoneLine[]; fee: number; total: number; method: 'delivery' | 'pickup' } = $props();
+	let { ref, lines, fee, total }: { ref?: string; lines: DoneLine[]; fee: number; total: number } = $props();
 	let el: HTMLElement;
 	onMount(() => el.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
 </script>
@@ -21,10 +21,9 @@
 		{#each lines as l, i}<li style:--i={i}><img src={l.img} alt="" /><div><b>{l.name}</b><small>{l.detail}</small></div><span>{money(l.price)}</span></li>{/each}
 	</ul>
 	<div class="od-sum">
-		<div><span>{method === 'pickup' ? lang.t.deliveryShop : s().zoneFee}</span><b>{fee === 0 ? s().free : money(fee)}</b></div>
+		<div><span>{s().zoneFee}</span><b>{fee === 0 ? s().free : money(fee)}</b></div>
 		<div class="od-total"><span>{lang.t.total}</span><strong>{money(total)}</strong></div>
 	</div>
-	{#if method === 'pickup'}<p class="od-hold"><b>{s().holdTitle}</b> {s().holdNote.replace('{d}', lang.days(catalog.pickup.holdDays))}</p>{/if}
 	<p class="od-cash">{lang.t.cash}</p>
 	<a class="btn-solid od-btn" href="/shop">{s().keepShopping} <b>→</b></a>
 </div>

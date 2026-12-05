@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { lang } from '#lib/lang.svelte';
-	import { catalog, money, deliveryFee, OTHER_AREA } from '#lib/catalog';
+	import { catalog, money, deliveryFee } from '#lib/catalog';
 	import { send } from '#lib/api';
 	import { cart } from '#lib/cart.svelte';
 	import { Tween } from 'svelte/motion';
@@ -16,8 +16,7 @@
 	let { product: p }: { product: Product } = $props();
 
 	let colorIdx = $state(0), packIdx = $state(0), qty = $state(1);
-	let name = $state(''), phone = $state(''), area = $state(''), city = $state(''), message = $state(''), website = $state('');
-	let method = $state<'delivery' | 'pickup'>('delivery');
+	let name = $state(''), phone = $state(''), city = $state(''), message = $state(''), website = $state('');
 	let token = $state('');
 	let status = $state<'idle' | 'sending' | 'ok' | 'err'>('idle');
 	let ts: Turnstile;
@@ -34,8 +33,8 @@
 	});
 	const pack = $derived(p.packs[packIdx]);
 	const items = $derived(pack.price * (qty || 1));
-	// Delivery: flat fee for every city, free from `freeFrom` of items. Pickup always free. The server recomputes it.
-	const fee = $derived(method === 'pickup' ? 0 : deliveryFee(items));
+	// Delivery: flat fee for every city, free from `freeFrom` of items. The server recomputes it.
+	const fee = $derived(deliveryFee(items));
 	const total = $derived(items + fee);
 	const feeLabel = $derived(fee === 0 && tFee.current < 0.5 ? s().free : money(Math.round(tFee.current)));
 	$effect(() => { tItems.target = items; tFee.target = fee; tTotal.target = total; });
@@ -95,18 +94,18 @@
 		if (ok) tTimer = window.setTimeout(() => (toast = false), 4200);
 	}
 	$effect(() => () => { clearTimeout(aTimer); clearTimeout(tTimer); });
-	let done = $state<{ ref?: string; lines: DoneLine[]; fee: number; total: number; method: 'delivery' | 'pickup' }>();
+	let done = $state<{ ref?: string; lines: DoneLine[]; fee: number; total: number }>();
 	async function onsubmit(e: SubmitEvent) {
 		e.preventDefault();
 		const f = e.currentTarget as HTMLFormElement;
 		if (step === 1) { if (stepOne()) step = 2; return; } // Enter on step 1 = Continue
 		if (!f.reportValidity()) return;
 		status = 'sending';
-		const r = await send({ kind: 'order', product: p.id, pack: pack.id, color: p.colors[colorIdx].en, qty, name, phone, city: method === 'delivery' && area === OTHER_AREA ? city : '', method, area: method === 'delivery' ? area : '', message, website, lang: lang.code, 'cf-turnstile-response': token });
+		const r = await send({ kind: 'order', product: p.id, pack: pack.id, color: p.colors[colorIdx].en, qty, name, phone, city, message, website, lang: lang.code, 'cf-turnstile-response': token });
 		// Snapshot the summary before the form resets.
-		if (r.ok) done = { ref: r.ref, method, fee, total, lines: [{ img: p.colors[colorIdx].image ?? p.images[0], name: lang.tr(p.name), detail: `${Number(qty) || 1} × ${lang.tr(pack.label)} · ${lang.tr(p.colors[colorIdx])}`, price: items }] };
+		if (r.ok) done = { ref: r.ref, fee, total, lines: [{ img: p.colors[colorIdx].image ?? p.images[0], name: lang.tr(p.name), detail: `${Number(qty) || 1} × ${lang.tr(pack.label)} · ${lang.tr(p.colors[colorIdx])}`, price: items }] };
 		status = r.ok ? 'ok' : 'err';
-		if (r.ok) { name = phone = area = city = message = ''; qty = 1; step = 1; }
+		if (r.ok) { name = phone = city = message = ''; qty = 1; step = 1; }
 		ts?.reset();
 	}
 </script>
@@ -174,12 +173,12 @@
 				</div>
 				<div class="pd-step" hidden={step !== 2}>
 				<button type="button" class="pd-back" onclick={() => goTo(1)}><b>←</b> {s().back}</button>
-				<DeliveryFields bind:method bind:area bind:city />
+				<DeliveryFields bind:city />
 				<label class="pd-msg"><span>{lang.t.message}</span><textarea bind:value={message} rows="2" maxlength="500" placeholder={lang.t.messagePlaceholder}></textarea></label>
 				<input class="hp" bind:value={website} tabindex="-1" autocomplete="off" aria-hidden="true" />
 				<Turnstile bind:token bind:this={ts} />
 				<div class="pd-lines"><div><span>{s().itemsLine}</span><b>{money(Math.round(tItems.current))}</b></div><div><span>{s().zoneFee}</span><b>{feeLabel}</b></div></div>
-				{#if method === 'delivery'}<p class="pd-freehint" class:got={toFree === 0} aria-live="polite">{toFree === 0 ? s().freeGot : fill(s().freeAdd, toFree)}</p>{/if}
+				<p class="pd-freehint" class:got={toFree === 0} aria-live="polite">{toFree === 0 ? s().freeGot : fill(s().freeAdd, toFree)}</p>
 				<div class="pd-total"><span>{lang.t.total}</span><strong>{money(Math.round(tTotal.current))}</strong></div>
 				<button class="btn-solid pd-submit" type="submit" use:magnetic disabled={status === 'sending'}>{status === 'sending' ? lang.t.sending : lang.t.order} <b>→</b></button>
 				{#if catalog.shop.showWhatsapp}<a class="btn-line pd-wa" href={wa} target="_blank" rel="noopener">{s().waOrder}</a>{/if}
