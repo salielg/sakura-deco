@@ -214,10 +214,13 @@
 	</section>
 </main>
 
+<!-- The portaled nodes leave this component, so they sit inside a host that stays put: otherwise Svelte loses the component's end node and, when you jump to another product, deletes the new page with the old one. -->
+<div class="pd-portals" style="display:contents">
 {#if status !== 'ok'}<div class="pd-bar" use:portal class:show={sticky} aria-hidden={!sticky}><button type="button" class="btn-solid" tabindex={sticky ? 0 : -1} onclick={toForm}><span>{s().orderNow}</span><b class="pd-bar-price">{money(pack.price)}</b></button></div>{/if}
 <div class="cart-toast" use:portal class:show={toast} role="status" aria-hidden={!toast}>
 	<img src={p.images[0]} alt="" />
 	<div><b>{s().addedToast}</b><small>{lang.tr(p.name)} · {lang.tr(pack.label)}</small></div>
 	<a class="btn-solid" href="/cart" tabindex={toast ? 0 : -1}>{s().viewCart} <b>→</b></a>
 	<button type="button" class="cart-toast-x" aria-label={s().closeMap} tabindex={toast ? 0 : -1} onclick={() => (toast = false)}>✕</button>
+</div>
 </div>
