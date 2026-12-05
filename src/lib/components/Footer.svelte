@@ -5,7 +5,6 @@
 	import { submit } from '#lib/api';
 	import { s } from '#lib/shopText';
 	import Turnstile from './Turnstile.svelte';
-	const wa = `https://wa.me/${catalog.shop.whatsapp.replace(/\D/g, '')}`;
 
 	// Feedback box: opens inline; Turnstile only loads once it is opened.
 	let fbOpen = $state(false), fbName = $state(''), fbMsg = $state(''), fbHp = $state(''), token = $state('');
@@ -28,7 +27,6 @@
 		<div class="foot-brand">
 			<img src="/logo.webp" alt="Sakura Déco" />
 			<p>{@html lang.t.footerNote}</p>
-			{#if catalog.shop.showWhatsapp}<a class="btn-solid light" href={wa} target="_blank" rel="noopener">{s().ask} <b>→</b></a>{/if}
 		</div>
 		<nav class="foot-col" aria-label="Shop">
 			<h4>{s().shop}</h4>
